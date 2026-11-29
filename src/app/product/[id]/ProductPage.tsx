@@ -133,11 +133,11 @@ function BoxPreview({ product, selectedModifiers, maxCookies, slots, cookieImage
             >
               {imageUrl ? (
                 <img src={imageUrl} alt={option?.name || ''} className="h-full w-full animate-[cookiePop_0.4s] rounded-full object-contain drop-shadow-[0_10px_12px_rgba(0,0,0,0.32)]" />
-              ) : (
-                <span className={`flex h-full w-full items-center justify-center rounded-full border-2 border-white bg-[#fff7fb] text-sm font-black text-[#eb2327] shadow-lg ${option ? '' : 'opacity-95'}`}>
-                  {option ? '🍪' : index + 1}
+              ) : option ? (
+                <span role="img" aria-label={option.name} className="flex h-full w-full items-center justify-center rounded-full border-2 border-white bg-[#fff7fb] text-sm font-black text-[#eb2327] shadow-lg">
+                  🍪
                 </span>
-              )}
+              ) : null}
             </div>
           );
         })}
