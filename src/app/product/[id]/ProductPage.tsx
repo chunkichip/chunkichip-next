@@ -124,9 +124,10 @@ function BoxPreview({ product, selectedModifiers, maxCookies, slots, cookieImage
         {slots.slice(0, maxCookies).map((slot, index) => {
           const option = selectedModifiers[index];
           const imageUrl = option ? cookieImage(option) : null;
+          // Stable flavor/occurrence keys also preserve cookies when their slots shift.
           return (
             <div
-              key={`${index}-${option?.id || 'empty'}`}
+              key={option ? `${option.id}-${selectedModifiers.slice(0, index).filter(selected => selected.id === option.id).length}` : `empty-${index}`}
               className="absolute flex -translate-x-1/2 -translate-y-1/2 items-center justify-center"
               style={{ left: slot.left, top: slot.top, width: cookieSize, aspectRatio: '1' }}
             >
