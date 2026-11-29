@@ -6,7 +6,7 @@ type Props = {
 };
 
 const links = [
-  { label: 'Order', href: '/#boxes' },
+  { label: 'Order', href: '/order' },
   { label: 'Menu', href: '/#single-cookies' },
   { label: 'Flavor Archive', href: '/flavor-archive' },
   { label: 'Catering', href: '/catering' },
@@ -89,7 +89,7 @@ export default function MenuDrawer({
             </h3>
 
             <a
-              href="/#boxes"
+              href="/order"
               onClick={() => setOpen(false)}
               className="mt-5 flex h-[52px] items-center justify-center rounded-full bg-black text-sm font-semibold text-white transition hover:scale-[1.02]"
             >

@@ -74,9 +74,9 @@ export default function FlavorHero({ flavors }: { flavors: CatalogFlavor[] }) {
             <Link href={`/product/${encodeURIComponent(scene.id)}`} className={styles.action}>Pick this flavor <ArrowUpRight size={21}/></Link>
           </div>
         </motion.article>
-      </AnimatePresence> : <div className={styles.fallback}><h2>OH, THAT’S CHUNKI.</h2><p>Big cookies. Fresh baked in Milford.</p><Link href="#boxes" className={styles.action}>Build your box <ArrowUpRight size={21}/></Link></div>}
+      </AnimatePresence> : <div className={styles.fallback}><h2>OH, THAT’S CHUNKI.</h2><p>Big cookies. Fresh baked in Milford.</p><Link href="/order" className={styles.action}>Build your box <ArrowUpRight size={21}/></Link></div>}
       {slides.length > 1 && <nav className={styles.dots} aria-label="Choose a featured flavor">{slides.map((flavor,i) => <button key={flavor.id} type="button" aria-label={`Show ${flavor.name}`} aria-current={i===index ? 'true' : undefined} onClick={() => select(i)}><span/></button>)}</nav>}
-      <div className={styles.bottomline}><a href="#single-cookies">See all flavors <ArrowDown size={14}/></a><a href="#boxes">Build your box <ArrowUpRight size={14}/></a></div>
+      <div className={styles.bottomline}><a href="#single-cookies">See all flavors <ArrowDown size={14}/></a><a href="/order">Build your box <ArrowUpRight size={14}/></a></div>
     </div>
   </section>;
 }

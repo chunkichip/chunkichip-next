@@ -13,6 +13,8 @@ type Props = {
 };
 
 export default function CartDrawer({ open, setOpen, onBuildAnotherBox }: Props) {
+  const [preferredMethod,setPreferredMethod] = useState('');
+  const [preferredLocationId,setPreferredLocationId] = useState('');
   const [giftCardCheckout, setGiftCardCheckout] = useState(false);
   const [pickupMethod, setPickupMethod] = useState<'pickup' | 'curbside' | null>(null);
   const [methodModalOpen, setMethodModalOpen] = useState(false);
@@ -35,6 +37,15 @@ export default function CartDrawer({ open, setOpen, onBuildAnotherBox }: Props) 
       document.body.style.overflow = 'auto';
     };
   }, [open, methodModalOpen, shippingFlowOpen, pickupMethod]);
+
+  useEffect(() => {
+    if (!open) return;
+    try {
+      const choice=JSON.parse(localStorage.getItem('chunki-order-choice') || 'null');
+      setPreferredMethod(choice?.method || '');
+      setPreferredLocationId(choice?.locationId || '');
+    } catch {setPreferredMethod('');setPreferredLocationId('');}
+  }, [open]);
 
   function beginPickupCheckout(method: 'pickup' | 'curbside') {
     setMethodModalOpen(false);
@@ -140,7 +151,7 @@ export default function CartDrawer({ open, setOpen, onBuildAnotherBox }: Props) 
         </div>
       )}
 
-      {pickupMethod && <PickupCheckout items={items} method={pickupMethod} giftCardCheckout={giftCardCheckout} onClose={() => setPickupMethod(null)} />}
+      {pickupMethod && <PickupCheckout initialLocationId={preferredLocationId} items={items} method={pickupMethod} giftCardCheckout={giftCardCheckout} onClose={() => setPickupMethod(null)} />}
 
       {shippingFlowOpen && <ShippingCheckout items={items} giftCardCheckoutDefault={giftCardCheckout} onClose={() => setShippingFlowOpen(false)} />}
 
@@ -291,8 +302,19 @@ export default function CartDrawer({ open, setOpen, onBuildAnotherBox }: Props) 
                     </p>
                   </div>
 
+                  {preferredMethod && <div className="mb-4 flex items-center justify-between gap-3 rounded-xl bg-[#fff0f8] p-3 text-sm"><span>{preferredMethod==='shipping'?'Nationwide shipping':preferredMethod==='curbside'?'Curbside pickup':'Carryout pickup'}</span><button type="button" className="font-bold underline" onClick={()=>{setPreferredLocationId('');setMethodModalOpen(true);}}>Change</button></div>}
+                  <label className="mb-4 flex items-center gap-3 text-sm font-semibold"><input type="checkbox" checked={giftCardCheckout} onChange={e=>setGiftCardCheckout(e.target.checked)} className="h-5 w-5 accent-[#eb2327]"/>Pay with a Chunki Chip gift card</label>
                   <button
-                    onClick={() => setMethodModalOpen(true)}
+                    onClick={() => {
+                      try {
+                        const choice=JSON.parse(localStorage.getItem('chunki-order-choice') || 'null');
+                        if (!hasShippingOnlyProducts && (choice?.method==='pickup'||choice?.method==='curbside') && choice.locationId) {
+                          setPreferredLocationId(choice.locationId);beginPickupCheckout(choice.method);return;
+                        }
+                        if (hasOnlyShippingProducts && choice?.method==='shipping') {beginShippingCheckout();return;}
+                      } catch {}
+                      setMethodModalOpen(true);
+                    }}
                     disabled={Boolean(pickupMethod) || shippingFlowOpen}
                     className="flex h-[54px] w-full items-center justify-center rounded-full bg-black text-base font-semibold text-white shadow-xl transition hover:scale-[1.02] disabled:opacity-50"
                   >

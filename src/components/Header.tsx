@@ -22,7 +22,7 @@ export default function Header({
   const totalItems = useCartStore((state) => state.totalItems());
   const totalAmount = useCartStore((state) => state.totalAmount());
 
-  const hideMobileCartBar = /^\/(hoodies|thanksgiving|catering|product|gift-cards|checkout|success|curbside)(\/|$)/.test(pathname);
+  const hideMobileCartBar = /^\/(order|hoodies|thanksgiving|catering|product|gift-cards|checkout|success|curbside)(\/|$)/.test(pathname);
 
   useEffect(() => {
     setMounted(true);
@@ -67,7 +67,7 @@ export default function Header({
 
           <div className="flex items-center gap-2">
             <a
-              href="/#boxes"
+              href="/order"
               className="hidden h-11 items-center rounded-full bg-[#eb2327] px-5 text-[13px] font-semibold tracking-tight text-white shadow-lg transition hover:scale-105 md:flex md:px-6 md:text-sm"
             ><ManagedText id="2093be5a7308ce83f905460e" fallback={"Order Now"} /></a>
 

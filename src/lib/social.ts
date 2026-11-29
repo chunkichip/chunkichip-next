@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 
 // Static share cards are built with the site, not generated on customer requests.
 export const sharePages: Record<string, { title: string; subtitle: string; photo?: string }> = {
+  order: { title: 'HOW ARE YOU GETTING CHUNKI?', subtitle: 'Pickup. Delivery. Fresh cookies, your way.' },
   home: { title: 'GOOD COOKIES. GREAT TASTE.', subtitle: 'Fresh cookies. Weekly flavors. Milford, NH.' },
   menu: { title: 'FIND YOUR NEXT FAVORITE.', subtitle: 'Build your Chunki Chip cookie box.' },
   hoodies: { title: 'CHUNKI CHIP HOODIES', subtitle: 'XS to 3XL. Order online for Milford pickup.', photo: 'hoodie-front.webp' },

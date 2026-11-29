@@ -4,12 +4,12 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import CookieSpinner from './CookieSpinner';
 
 type Menu = { locationId:string; locationName:string; timezone:string; hoursLabel?:string; closeCutoffMinutes:number; advanceDays:number; locations:{id:string;name:string}[]; slots:{at:string;date:string;time:string}[] };
-type Props = { items: unknown[]; method:'pickup'|'curbside'; giftCardCheckout:boolean; onClose:()=>void };
+type Props = { initialLocationId?:string; items: unknown[]; method:'pickup'|'curbside'; giftCardCheckout:boolean; onClose:()=>void };
 const field = 'mt-2 min-h-12 w-full rounded-2xl border border-black/20 bg-white px-4 py-3 text-base font-normal';
 
-export default function PickupCheckout({items,method,giftCardCheckout,onClose}:Props) {
+export default function PickupCheckout({items,method,giftCardCheckout,onClose,initialLocationId=''}:Props) {
   const [pickupName,setPickupName] = useState('');
-  const [locationId,setLocationId] = useState('');
+  const [locationId,setLocationId] = useState(initialLocationId);
   const [menu,setMenu] = useState<Menu|null>(null);
   const [mode,setMode] = useState<'earliest'|'later'>('earliest');
   const [date,setDate] = useState(''), [at,setAt] = useState('');
