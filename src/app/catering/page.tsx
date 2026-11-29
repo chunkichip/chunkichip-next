@@ -1,6 +1,7 @@
+import { withSocial } from '@/lib/social';
 import type { Metadata } from 'next';
 import CateringOrder from './CateringOrder';
-export const metadata:Metadata = {title:'Cookie Catering & Chiptinis | Chunki Chip',description:'Order full-size cookie catering and Chiptinis with optional frosting dips. Schedule Milford, NH pickup with 48 hours’ notice, or request a custom quote.',alternates:{canonical:'/catering'}};
+export const metadata:Metadata = withSocial({title:'Cookie Catering & Chiptinis | Chunki Chip',description:'Order full-size cookie catering and Chiptinis with optional frosting dips. Schedule Milford, NH pickup with 48 hours’ notice, or request a custom quote.',alternates:{canonical:'/catering'}}, 'catering');
 export default function CateringPage(){return <main className="soft-page min-h-screen px-5 pb-20 pt-8 text-[#171315] md:px-10 md:pt-12"><div className="mx-auto max-w-7xl">
   <section className="soft-hero grid gap-8 bg-white p-7 md:p-12 lg:grid-cols-[1.2fr_.8fr] lg:items-center">
     <div><p className="text-xs font-black uppercase tracking-[.24em] text-[#eb2327]">Bring the good stuff.</p><h1 className="brand-heading mt-5 text-6xl leading-[.9] md:text-8xl">FEED THE<br/>GROUP CHAT.</h1><p className="mt-6 max-w-xl text-lg leading-8 text-black/65">Office treats. Party favors. A dessert table worth hovering around. Bring Chunki Chip to your next gathering.</p><div className="mt-7 flex flex-wrap gap-3"><a href="#order" className="soft-action inline-flex min-h-12 items-center rounded-full px-7 py-4 font-bold text-white">Order catering</a><a href="#quote" className="inline-flex min-h-12 items-center rounded-full border border-black/15 px-7 py-4 font-bold">Get a custom quote</a></div></div>

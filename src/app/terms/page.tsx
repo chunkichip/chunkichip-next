@@ -1,3 +1,4 @@
+import { withSocial } from '@/lib/social';
 
 import ManagedText from '@/components/ManagedText';
 export default function TermsPage() {
@@ -29,9 +30,9 @@ export default function TermsPage() {
 }
 import type { Metadata } from 'next';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: 'Terms of Use | Chunki Chip',
   description: 'Terms for using the Chunki Chip website and online ordering services.',
   alternates: { canonical: '/terms' },
-};
+}, 'terms');
 

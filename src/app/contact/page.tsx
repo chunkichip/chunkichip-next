@@ -1,11 +1,12 @@
+import { withSocial } from '@/lib/social';
 import type { Metadata } from 'next';
 import ManagedText from '@/components/ManagedText';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: 'Locations & Contact | Chunki Chip Milford, NH',
   description: 'Contact Chunki Chip Cookies at (603) 554-8571 or visit 183 Elm St, Unit 8, Milford, NH 03055. Find directions and ask about orders, catering, or brand permissions.',
   alternates: { canonical: '/contact' },
-};
+}, 'contact');
 
 const directions = 'https://www.google.com/maps/search/?api=1&query=Chunki+Chip+Cookies%2C+183+Elm+St+Unit+8%2C+Milford+NH+03055&query_place_id=ChIJqYTlQgXL44kRrKF__H_Au4E';
 

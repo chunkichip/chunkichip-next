@@ -36,7 +36,7 @@ metadataBase: new URL('https://chunkichip.com'),
 
     images: [
       {
-        url: '/hero-customers.webp',
+        url: '/share/home',
         alt: 'Chunki Chip Cookies',
       },
     ],
@@ -54,7 +54,7 @@ metadataBase: new URL('https://chunkichip.com'),
     description:
       'Fresh baked stuffed cookies and weekly flavor drops.',
 
-    images: ['/hero-customers.webp'],
+    images: ['/share/home'],
   },
 
 

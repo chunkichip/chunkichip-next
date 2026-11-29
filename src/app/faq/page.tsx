@@ -1,6 +1,7 @@
+import { withSocial } from '@/lib/social';
 import type { Metadata } from 'next';
 import ManagedText from '@/components/ManagedText';
-export const metadata: Metadata = { title: 'Cookie Shop FAQ | Chunki Chip Milford, NH', description: 'Find Chunki Chip’s Milford address, ordering options, catering information, and allergy notice.', alternates: { canonical: '/faq' } };
+export const metadata: Metadata = withSocial({ title: 'Cookie Shop FAQ | Chunki Chip Milford, NH', description: 'Find Chunki Chip’s Milford address, ordering options, catering information, and allergy notice.', alternates: { canonical: '/faq' } }, 'faq');
 const questions = [
   ['faq-location', 'Where is Chunki Chip?', 'Find us at 183 Elm St, Unit 8, Milford, NH 03055. Call (603) 554-8571 for current hours or questions.'],
   ['faq-order', 'How do I order cookies?', 'Choose a cookie box on our homepage and follow the ordering steps. Local delivery is also available through our DoorDash link.'],

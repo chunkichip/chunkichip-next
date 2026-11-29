@@ -1,3 +1,4 @@
+import { withSocial } from '@/lib/social';
 
 import ManagedText from '@/components/ManagedText';
 export default function RefundsPage() {
@@ -27,9 +28,9 @@ export default function RefundsPage() {
 }
 import type { Metadata } from 'next';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: 'Refund Policy | Chunki Chip',
   description: 'Refund and order issue information for Chunki Chip customers.',
   alternates: { canonical: '/refunds' },
-};
+}, 'refunds');
 

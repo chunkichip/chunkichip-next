@@ -1,11 +1,12 @@
+import { withSocial } from '@/lib/social';
 import type { Metadata } from 'next';
 import ManagedText, { ManagedImage } from '@/components/ManagedText';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: 'Intellectual Property & Brand Guidelines | Chunki Chip',
   description: 'Chunki Chip brand names, Chuck artwork, original photography, packaging, and guidelines for using our intellectual property.',
   alternates: { canonical: '/intellectual-property' },
-};
+}, 'intellectual-property');
 
 const sections = [
   { id: 'names', number: '01', title: 'Brand names, slogans & logos', body: 'Chunki Chip uses its name, logos, and product branding to identify its business and products. Examples include Chunki Chip, Chiptinis™, and our slogan Oh That’s Chunki™. These names and designs should not be used to identify another business or to suggest a connection with us without authorization.' },

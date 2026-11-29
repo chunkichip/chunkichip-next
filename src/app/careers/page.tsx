@@ -1,14 +1,15 @@
+import { withSocial } from '@/lib/social';
 
 import ManagedText from '@/components/ManagedText';
 import type { Metadata } from 'next';
 import { createClient } from '@supabase/supabase-js';
 import ApplyForm from './ApplyForm';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: 'Careers | Chunki Chip',
   description: 'Explore work opportunities at Chunki Chip in Milford, New Hampshire, and send an application.',
   alternates: { canonical: '/careers' },
-};
+}, 'careers');
 
 export const dynamic = 'force-dynamic';
 

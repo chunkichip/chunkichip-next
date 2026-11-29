@@ -97,6 +97,53 @@ function formatPrice(amount: number) {
   return `$${(amount / 100).toFixed(2)}`;
 }
 
+function BoxPreview({ product, selectedModifiers, maxCookies, slots, cookieImage }: {
+  product: Product; selectedModifiers: Modifier[]; maxCookies: number; slots: Slot[]; cookieImage: (option: Modifier) => string | null;
+}) {
+    if (!product) return null;
+    const hasBrandedArt = boxArtSizes.has(product.boxSize || '');
+    const cookieSize = product.boxSize === '1' ? '17%' : product.boxSize === '2' ? '14%' : product.boxSize === '12' ? '14%' : product.boxSize === '6' ? '16%' : product.boxSize === '4' ? '15%' : '17%';
+
+    return (
+      <div className="relative mx-auto aspect-square w-[68vw] max-w-full lg:w-full lg:max-w-[620px]">
+        {hasBrandedArt ? (
+          <PreparedImage width={1240} height={1240} sizes="(max-width: 1023px) 68vw, 620px" loading="eager"
+            src={`/boxes/${product.boxSize}-box.png`}
+            alt="Open Chunki Chip box"
+            className="block h-full w-full object-contain drop-shadow-2xl"
+          />
+        ) : (
+          <div className="absolute inset-0 overflow-hidden rounded-[2rem] border-[10px] border-[#d9161d] bg-gradient-to-br from-[#ff3438] to-[#c90d16] shadow-2xl">
+            <div className="absolute inset-x-[6%] top-[12%] flex h-[24%] items-center justify-center border-b-[6px] border-[#b80c14] bg-[#ed1e24] text-center text-white">
+              <span className="brand-heading text-[clamp(2.5rem,7vw,5.5rem)] leading-[.8]">OH, THAT’S<br/>CHUNKI™</span>
+            </div>
+            <div className={`absolute inset-x-[8%] bottom-[8%] top-[42%] grid items-center justify-items-center gap-2 rounded-xl border-4 border-[#b80c14] bg-[#ee2026] p-3 ${maxCookies <= 1 ? 'grid-cols-1' : 'grid-cols-2'}`} />
+          </div>
+        )}
+
+        {slots.slice(0, maxCookies).map((slot, index) => {
+          const option = selectedModifiers[index];
+          const imageUrl = option ? cookieImage(option) : null;
+          return (
+            <div
+              key={`${index}-${option?.id || 'empty'}`}
+              className="absolute flex -translate-x-1/2 -translate-y-1/2 items-center justify-center"
+              style={{ left: slot.left, top: slot.top, width: cookieSize, aspectRatio: '1' }}
+            >
+              {imageUrl ? (
+                <img src={imageUrl} alt={option?.name || ''} className="h-full w-full animate-[cookiePop_0.4s] rounded-full object-contain drop-shadow-[0_10px_12px_rgba(0,0,0,0.32)]" />
+              ) : (
+                <span className={`flex h-full w-full items-center justify-center rounded-full border-2 border-white bg-[#fff7fb] text-sm font-black text-[#eb2327] shadow-lg ${option ? '' : 'opacity-95'}`}>
+                  {option ? '🍪' : index + 1}
+                </span>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    );
+  }
+
 export default function ProductPage({ params, initialProduct = null, initialProducts = [] }: Props) {
   const searchParams = useSearchParams();
   const [product, setProduct] = useState<Product | null>(initialProduct);
@@ -291,50 +338,6 @@ export default function ProductPage({ params, initialProduct = null, initialProd
     return option.imageUrl || cookieProducts.find((cookie) => normalize(cookie.name) === normalize(option.name))?.imageUrl || null;
   }
 
-  function BoxPreview() {
-    if (!product) return null;
-    const hasBrandedArt = boxArtSizes.has(product.boxSize || '');
-    const cookieSize = product.boxSize === '1' ? '17%' : product.boxSize === '2' ? '14%' : product.boxSize === '12' ? '14%' : product.boxSize === '6' ? '16%' : product.boxSize === '4' ? '15%' : '17%';
-
-    return (
-      <div className="relative mx-auto aspect-square w-[68vw] max-w-full lg:w-full lg:max-w-[620px]">
-        {hasBrandedArt ? (
-          <PreparedImage width={1240} height={1240} sizes="(max-width: 1023px) 68vw, 620px"
-            src={`/boxes/${product.boxSize}-box.png`}
-            alt="Open Chunki Chip box"
-            className="block h-full w-full object-contain drop-shadow-2xl"
-          />
-        ) : (
-          <div className="absolute inset-0 overflow-hidden rounded-[2rem] border-[10px] border-[#d9161d] bg-gradient-to-br from-[#ff3438] to-[#c90d16] shadow-2xl">
-            <div className="absolute inset-x-[6%] top-[12%] flex h-[24%] items-center justify-center border-b-[6px] border-[#b80c14] bg-[#ed1e24] text-center text-white">
-              <span className="brand-heading text-[clamp(2.5rem,7vw,5.5rem)] leading-[.8]">OH, THAT’S<br/>CHUNKI™</span>
-            </div>
-            <div className={`absolute inset-x-[8%] bottom-[8%] top-[42%] grid items-center justify-items-center gap-2 rounded-xl border-4 border-[#b80c14] bg-[#ee2026] p-3 ${maxCookies <= 1 ? 'grid-cols-1' : 'grid-cols-2'}`} />
-          </div>
-        )}
-
-        {slots.slice(0, maxCookies).map((slot, index) => {
-          const option = selectedModifiers[index];
-          const imageUrl = option ? cookieImage(option) : null;
-          return (
-            <div
-              key={`${index}-${option?.id || 'empty'}`}
-              className="absolute flex -translate-x-1/2 -translate-y-1/2 items-center justify-center"
-              style={{ left: slot.left, top: slot.top, width: cookieSize, aspectRatio: '1' }}
-            >
-              {imageUrl ? (
-                <img src={imageUrl} alt={option?.name || ''} className="h-full w-full animate-[cookiePop_0.4s] rounded-full object-contain drop-shadow-[0_10px_12px_rgba(0,0,0,0.32)]" />
-              ) : (
-                <span className={`flex h-full w-full items-center justify-center rounded-full border-2 border-white bg-[#fff7fb] text-sm font-black text-[#eb2327] shadow-lg ${option ? '' : 'opacity-95'}`}>
-                  {option ? '🍪' : index + 1}
-                </span>
-              )}
-            </div>
-          );
-        })}
-      </div>
-    );
-  }
 
   if (error) {
     return <main className="soft-page min-h-screen px-5 py-20 text-center"><p className="font-semibold">{error}</p><Link href="/#boxes" className="mt-6 inline-flex items-center gap-2 font-black uppercase text-[#eb2327]"><ArrowLeft size={16}/> Back to boxes</Link></main>;
@@ -402,7 +405,7 @@ export default function ProductPage({ params, initialProduct = null, initialProd
           <div className="sticky top-[72px] z-30 pb-2 lg:top-[104px] lg:pb-0">
             <div className="soft-card overflow-hidden bg-white p-2 md:p-6">
               <div className="mb-1 flex items-center justify-between text-[10px] font-black uppercase tracking-[.18em] md:mb-2 md:text-xs"><span>{product.shippingOnly ? 'Shipping box preview' : 'Live box preview'}</span><span>{selectedCount} / {maxCookies} picked</span></div>
-              <div className="soft-inset overflow-hidden rounded-xl"><BoxPreview/></div>
+              <div className="soft-inset overflow-hidden rounded-xl"><BoxPreview product={product} selectedModifiers={selectedModifiers} maxCookies={maxCookies} slots={slots} cookieImage={cookieImage}/></div>
               <div className="mt-1 flex items-center justify-between border-t border-black/10 pt-2 text-[10px] font-black uppercase tracking-[.12em] md:mt-3 md:pt-3 md:text-xs"><span>{product.name}</span><span>{formatPrice(totalPrice)}</span></div>
             </div>
             <p className="mt-1 hidden text-[10px] font-semibold uppercase tracking-[.12em] text-black/65 md:mt-3 md:block md:text-xs">Your selection appears in the box as you build.</p>

@@ -1,12 +1,13 @@
+import { withSocial } from '@/lib/social';
 
 import ManagedText from '@/components/ManagedText';
 import type { Metadata } from 'next';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: 'Privacy Policy | Chunki Chip',
   description: 'How Chunki Chip handles website, order, and job application information.',
   alternates: { canonical: '/privacy' },
-};
+}, 'privacy');
 
 export default function PrivacyPage() {
   return (

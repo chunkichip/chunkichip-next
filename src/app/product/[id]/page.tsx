@@ -11,7 +11,7 @@ export async function generateMetadata({params}:Props):Promise<Metadata> {
   if(!product) return {title:'Cookie Menu | Chunki Chip',robots:{index:false,follow:true}};
   const title=`${product.name} | Chunki Chip`;
   const description=(plainDescription(product.description) || `Order ${product.name} from Chunki Chip in Milford, NH. Explore fresh-baked cookies, pickup, and shipping options.`).slice(0,165);
-  const image=product.imageUrl || '/hero-customers.webp';
+  const image=product.imageUrl || '/share/menu';
   return {title,description,alternates:{canonical:`/product/${encodeURIComponent(id)}`},
     openGraph:{title,description,url:`https://chunkichip.com/product/${encodeURIComponent(id)}`,type:'website',images:[{url:image,alt:product.name}]},
     twitter:{card:'summary_large_image',title,description,images:[image]},

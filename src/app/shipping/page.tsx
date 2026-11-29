@@ -1,3 +1,4 @@
+import { withSocial } from '@/lib/social';
 
 import ManagedText from '@/components/ManagedText';
 export default function ShippingPage() {
@@ -27,9 +28,9 @@ export default function ShippingPage() {
 }
 import type { Metadata } from 'next';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: 'Shipping | Chunki Chip',
   description: 'Shipping information for Chunki Chip cookie orders.',
   alternates: { canonical: '/shipping' },
-};
+}, 'shipping');
 
