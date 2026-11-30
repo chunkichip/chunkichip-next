@@ -10,5 +10,5 @@ export function PickupArt() {
  </g></svg>;
 }
 export function DeliveryArt() {
- return <div className="order-art delivery-art" aria-hidden="true"><img className="delivery-jeep" src="/order-delivery-jeep.webp" alt="" width={960} height={768} /></div>;
+ return <div className="order-art delivery-art" aria-hidden="true"><div className="jeep-scene"><div className="jeep-road" /><div className="jeep-wind"><span /><span /><span /></div><img className="delivery-jeep" src="/order-delivery-jeep-driving.webp" alt="" width={960} height={768} /></div></div>;
 }
