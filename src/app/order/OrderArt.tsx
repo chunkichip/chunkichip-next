@@ -1,12 +1,18 @@
 // Map the embedded artwork to the exact brand palette in sRGB while preserving alpha.
 function BrandPalette({id}:{id:string}) {
+ const palette=[[235,35,39],[255,204,239],[255,255,255]];
+ // Keep solid brand fills, with continuous edge transitions for smooth mobile rendering.
+ const channel=(index:number)=>Array.from({length:257},(_,i)=>{
+   const green=i/256*255;
+   const from=green<160?palette[0]:palette[1];
+   const to=green<160?palette[1]:palette[2];
+   const t=green<160?Math.max(0,Math.min(1,(green-64)/96)):Math.max(0,Math.min(1,(green-224)/24));
+   return ((from[index]+(to[index]-from[index])*t)/255).toFixed(8);
+ }).join(' ');
  return <defs><filter id={id} x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
  <feColorMatrix type="matrix" values="0 1 0 0 0  0 1 0 0 0  0 1 0 0 0  0 0 0 1 0"/>
- <feComponentTransfer>
- <feFuncR type="discrete" tableValues="0.9215686275 0.9215686275 0.9215686275 0.9215686275 0.9215686275 1 1 1 1 1"/>
- <feFuncG type="discrete" tableValues="0.137254902 0.137254902 0.137254902 0.137254902 0.137254902 0.8 0.8 0.8 0.8 1"/>
- <feFuncB type="discrete" tableValues="0.1529411765 0.1529411765 0.1529411765 0.1529411765 0.1529411765 0.937254902 0.937254902 0.937254902 0.937254902 1"/>
- </feComponentTransfer></filter></defs>;
+ <feComponentTransfer><feFuncR type="table" tableValues={channel(0)}/><feFuncG type="table" tableValues={channel(1)}/><feFuncB type="table" tableValues={channel(2)}/></feComponentTransfer>
+ </filter></defs>;
 }
 export function PickupArt() {
  return <svg viewBox="0 0 480 350" aria-hidden="true" className="order-art"><BrandPalette id="pickup-brand-colors"/><g stroke="#eb2327" strokeWidth="5" strokeLinejoin="round" strokeLinecap="round" fill="white">
