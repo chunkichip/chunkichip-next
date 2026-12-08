@@ -1,3 +1,4 @@
+import StoreHours from '@/components/StoreHours';
 import { withSocial } from '@/lib/social';
 import type { Metadata } from 'next';
 import ManagedText from '@/components/ManagedText';
@@ -19,7 +20,8 @@ export default function ContactPage() {
         <div>
           <h2 id="milford-contact-heading" className="brand-heading text-4xl">MILFORD, NH</h2>
           <address className="mt-5 text-base not-italic leading-8">Chunki Chip Cookies<br/>183 Elm St, Unit 8<br/>Milford, NH 03055</address>
-          <a href={directions} className="mt-5 inline-block font-bold underline underline-offset-4">Directions & current hours →</a>
+          <StoreHours />
+          <a href={directions} className="mt-5 inline-block font-bold underline underline-offset-4">Directions →</a>
         </div>
         <div>
           <h2 className="brand-heading text-4xl">CONTACT THE SHOP</h2>

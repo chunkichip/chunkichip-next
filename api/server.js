@@ -48,6 +48,7 @@ app.use('/api/curbside', require('./curbside')(configuredLocations));
 app.use('/api/cookie-checkout', require('./cookieCheckout')());
 const pickup = require('./pickup')({ square, configuredLocations });
 app.use('/api/pickup-options', pickup);
+app.use('/api/business-hours', require('./businessHours')({ square, configuredLocations }));
 const catering = require('./catering')({ square, configuredLocations, searchCatalog });
 app.use('/api/catering', catering);
 app.use('/api/hoodies', require('./hoodies')({ square, configuredLocations }));

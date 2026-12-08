@@ -1,3 +1,4 @@
+import StoreHours from '@/components/StoreHours';
 import ManagedText from '@/components/ManagedText';
 const links = [
   ['Intellectual Property', '/intellectual-property'],
@@ -11,6 +12,7 @@ const links = [
 export default function Footer() {
   return <footer className="border-t border-[#ffccef] bg-white px-5 py-10 pb-28 text-[#171315] md:px-12 md:pb-10">
     <div className="mx-auto max-w-[1400px]">
+      <StoreHours compact />
       <nav aria-label="Footer menu" className="flex flex-wrap gap-x-7 gap-y-4 text-sm font-semibold">
         {links.map(([label, href]) => <a key={href} href={href} className="hover:text-[#eb2327]">{label}</a>)}
       </nav>
