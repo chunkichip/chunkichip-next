@@ -15,7 +15,7 @@ export default function MobileOrderBar() {
 
   if (!mounted) return null;
   // These pages have their own ordering or check-in actions.
-  if (/^\/(order|hoodies|thanksgiving|catering|product|gift-cards|checkout|success|curbside)(\/|$)/.test(pathname)) return null;
+  if (/^\/(order|hoodies|holiday-platters|thanksgiving|catering|product|gift-cards|checkout|success|curbside)(\/|$)/.test(pathname)) return null;
   if (totalItems > 0) return null;
 
   return (

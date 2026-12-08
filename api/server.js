@@ -52,6 +52,7 @@ app.use('/api/business-hours', require('./businessHours')({ square, configuredLo
 const catering = require('./catering')({ square, configuredLocations, searchCatalog });
 app.use('/api/catering', catering);
 app.use('/api/hoodies', require('./hoodies')({ square, configuredLocations }));
+app.use('/api/holiday', require('./holiday')({ square, configuredLocations, searchCatalog }));
 app.use('/api/thanksgiving', require('./thanksgiving')({ square, configuredLocations, searchCatalog }));
 if (require.main !== module && square) setTimeout(() => catering.checkCatalog().catch(error => console.warn('Catering catalog check:', error.message)), 5000).unref();
 
