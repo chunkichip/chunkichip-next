@@ -4,8 +4,8 @@ const express = require('express');
 const router = require('../businessHours');
 test('hours retain split shifts and overnight periods, with missing days closed', () => {
   const hours = router.publicHours({ businessHours: { periods: [
-    { dayOfWeek: 'FRIDAY', startLocalTime: '18:00:00', endLocalTime: '02:00:00' },
-    { dayOfWeek: 'FRIDAY', startLocalTime: '11:00:00', endLocalTime: '15:00:00' },
+    { dayOfWeek: 'FRI', startLocalTime: '18:00:00', endLocalTime: '02:00:00' },
+    { dayOfWeek: 'FRI', startLocalTime: '11:00:00', endLocalTime: '15:00:00' },
   ] } });
   assert.equal(hours.length, 7);
   assert.deepEqual(hours[0].periods, []);
@@ -15,7 +15,7 @@ test('hours retain split shifts and overnight periods, with missing days closed'
 test('public endpoint reads Square, caches requests, and excludes private location data', async t => {
   let calls = 0;
   const app = express();
-  app.use(router({ square: { locations: { get: async () => { calls++; return { location: { status: 'ACTIVE', phoneNumber: 'private', businessHours: { periods: [{ dayOfWeek: 'MONDAY', startLocalTime: '11:00:00', endLocalTime: '17:00:00' }] } } }; } } }, configuredLocations: () => [{ id: 'milford', name: 'Milford', squareLocationId: 'private-id' }] }));
+  app.use(router({ square: { locations: { get: async () => { calls++; return { location: { status: 'ACTIVE', phoneNumber: 'private', businessHours: { periods: [{ dayOfWeek: 'MON', startLocalTime: '11:00:00', endLocalTime: '17:00:00' }] } } }; } } }, configuredLocations: () => [{ id: 'milford', name: 'Milford', squareLocationId: 'private-id' }] }));
   const server = app.listen(0);
   t.after(() => server.close());
   const url = `http://127.0.0.1:${server.address().port}`;

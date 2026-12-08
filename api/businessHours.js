@@ -5,7 +5,7 @@ function publicHours(location) {
   if (!Array.isArray(periods) || !periods.length) return null;
   return days.map(day => ({
     day,
-    periods: periods.filter(p => p.dayOfWeek === day).map(p => ({ start: p.startLocalTime, end: p.endLocalTime })).sort((a, b) => a.start.localeCompare(b.start)),
+    periods: periods.filter(p => (p.dayOfWeek === day || p.dayOfWeek === day.slice(0, 3))).map(p => ({ start: p.startLocalTime, end: p.endLocalTime })).sort((a, b) => a.start.localeCompare(b.start)),
   }));
 }
 module.exports = function businessHoursRouter({ square, configuredLocations }) {
