@@ -73,8 +73,11 @@ API tests use isolated stores and mocked Square; no live payment is created.
 
 Before production: verify owner and two shop-scoped employee logins in a test
 deployment, submit a website inquiry, edit from two sessions, issue and pay a
-Square Sandbox link, check POS pickup visibility and signed webhook confirmation,
-run production/ready/pickup, and exercise refund review. Verify the existing
+Square Sandbox link, and check pickup visibility in the Sandbox Square Dashboard
+and signed webhook confirmation. Run production/ready/pickup and refund review
+there. Square Sandbox does not support the actual Square POS application, so a
+register visibility check is a separate, explicitly approved production acceptance
+step after the Sandbox checks pass; never send Sandbox orders to the live register. Verify the existing
 inventory/bake planner and weekly flavor editor with the owner. These external
 acceptance checks are not replaced by unit tests or a successful build.
 
@@ -102,3 +105,8 @@ acceptance checks are not replaced by unit tests or a successful build.
 
 No migration, feature flag, webhook registration, production service setting or
 live account permission has been changed by this development work.
+
+Private test hosting requires a separate Supabase database and Sandbox-only Square
+credentials. Never copy production service-role credentials, customer data or
+Square access tokens into the test service. Square Sandbox limitations:
+https://developer.squareup.com/docs/devtools/sandbox/overview
