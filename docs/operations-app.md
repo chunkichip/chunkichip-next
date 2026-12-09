@@ -26,3 +26,7 @@ The operations root redirects to /admin. No customer storefront pages, cart, ana
 Add the new HTTPS /admin?reset=1 URL to Supabase Auth's allowed redirect URLs before using password reset on the new domain. Existing email/password sign-in uses the same account but requires a new login on the new origin.
 
 Verify health, owner sign-in, historical counts, a Square refresh, stock entry, print preview, weekly flavor edits and content edits before retiring the old admin. Current tray capacity is 10 full-size cookies.
+
+Special Orders is an optional, disabled-by-default feature developed separately
+on `feature/special-orders`. See [special-orders.md](special-orders.md) for test
+setup, shop-scoped staff access, Square webhooks and required release verification.
