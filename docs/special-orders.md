@@ -1,8 +1,8 @@
 # CHUNKi Special Orders
 
 Development branch: `feature/special-orders`, based on `operations-app`.
-This feature is not deployed. It is mounted only in the standalone Operations
-process. The public website, existing employee tools, checkout, production
+This feature is not deployed to production. It is mounted only in the standalone
+Operations process. The public website, existing employee tools, checkout, production
 inventory and catering flows retain their existing behavior.
 
 ## Implemented
@@ -103,10 +103,32 @@ acceptance checks are not replaced by unit tests or a successful build.
   imports of pre-existing catering/holiday purchases are not implemented here.
   Existing checkout records are not retroactively converted into Special Orders.
 
-No migration, feature flag, webhook registration, production service setting or
+No production migration, feature flag, webhook registration, service setting or
 live account permission has been changed by this development work.
 
 Private test hosting requires a separate Supabase database and Sandbox-only Square
 credentials. Never copy production service-role credentials, customer data or
 Square access tokens into the test service. Square Sandbox limitations:
 https://developer.squareup.com/docs/devtools/sandbox/overview
+
+## Isolated hosted test setup (December 9, 2026)
+
+- Supabase project: `chunki-special-orders-test` (`upyoqnwtfghrtbmootbi`),
+  organization Chunki Chip, region us-east-2. Provider quoted $0/month.
+- Applied the Special Orders migration to this test database only. Remote checks
+  verified RLS/private privileges, atomic save/history, and idempotent replay.
+  The disposable integration test ran in a rolled-back transaction. Security,
+  performance and health advisors returned no warning/critical issues.
+- Render service: `chunki-special-orders-test` (`srv-dccq0it6e07s73fgbro0`),
+  confirmed My Workspace, region Ohio, free compute plan.
+- Repository branch: `feature/special-orders`; auto-deploy is off. Build command:
+  `npm ci --include=dev && npm run test:special-orders && npm run build:operations`.
+- Initial build: `dep-dccq0j56e07s73fgbsj0`, commit `39e446f`.
+- Test publishable Supabase configuration is set. The test server key is still
+  required; the Supabase connector exposes only publishable/anon keys. The
+  Supabase Dashboard browser is at sign-in for secure continuation.
+- `SQUARE_ENV=sandbox`; no Square token or location is configured yet.
+- Public inquiry intake remains disabled until the server connection is ready.
+- Do not treat resource creation or build startup as a working test deployment.
+  Verify the deploy reaches live, then verify its health and signed-in workflow.
+- No production credentials or customer data were copied.
