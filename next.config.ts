@@ -3,6 +3,9 @@ const nextConfig:NextConfig = {
   async redirects(){return [
     {source:'/admin/:path*',destination:'https://chunki-chip-operations.onrender.com/admin/:path*',permanent:false},
     {source:'/:path*',has:[{type:'host',value:'www.chunkichip.com'}],destination:'https://chunkichip.com/:path*',permanent:true},
+    {source:'/s/gift-cards',destination:'/gift-cards',permanent:true},
+    {source:'/s/order',destination:'/order',permanent:true},
+    {source:'/shop/online-ordering/:id',destination:'/order',permanent:true},
     {source:'/jobs',destination:'/careers',permanent:true},
     {source:'/menu',destination:'/#menu',permanent:true},
     {source:'/donation-requests',destination:'/contact',permanent:true},
