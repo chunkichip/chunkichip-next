@@ -3,13 +3,13 @@
 import { useEffect, useState } from 'react';
 
 type Hours = { day: string; periods: { start: string; end: string }[] };
-type Location = { id: string; name: string; hours: Hours[] | null };
+export type HoursLocation = { id: string; name: string; hours: Hours[] | null };
 function time(value: string) {
   const [hour, minute] = value.split(':').map(Number);
   return `${hour % 12 || 12}${minute ? `:${String(minute).padStart(2, '0')}` : ''} ${hour < 12 ? 'AM' : 'PM'}`;
 }
-export default function StoreHours({ compact = false }: { compact?: boolean }) {
-  const [locations, setLocations] = useState<Location[] | null>(null);
+export default function StoreHours({ compact = false, initialLocations = null }: { compact?: boolean; initialLocations?: HoursLocation[] | null }) {
+  const [locations, setLocations] = useState<HoursLocation[] | null>(initialLocations);
   useEffect(() => {
     const controller = new AbortController();
     async function load() {
@@ -17,7 +17,7 @@ export default function StoreHours({ compact = false }: { compact?: boolean }) {
         const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || ''}/api/business-hours`, { signal: controller.signal, cache: 'no-store' });
         if (!response.ok) throw new Error('Hours unavailable');
         setLocations(await response.json());
-      } catch { if (!controller.signal.aborted) setLocations([]); }
+      } catch { if (!controller.signal.aborted) setLocations(previous => previous || []); }
     }
     void load();
     const timer = setInterval(load, 300000);
