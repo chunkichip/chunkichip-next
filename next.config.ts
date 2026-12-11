@@ -1,6 +1,13 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+  experimental: {
+    imgOptConcurrency: 1,
+    imgOptOperationCache: false,
+    imgOptMaxInputPixels: 16_000_000,
+    imgOptSequentialRead: true,
+    imgOptTimeoutInSeconds: 10,
+  },
   images: {
     remotePatterns: [{
       protocol: 'https',

@@ -2,6 +2,7 @@ require('dotenv').config();
 
 const express = require('express');
 const cors = require('cors');
+const { singleFlight } = require('../lib/runtime-memory');
 const crypto = require('crypto');
 const { SquareClient, SquareEnvironment } = require('square');
 const configuredModifierDescriptions = require('./modifierDescriptions.json');
@@ -162,7 +163,7 @@ function requireSquare(res) {
   return false;
 }
 
-async function searchCatalog(objectTypes) {
+const sharedCatalogSearch = singleFlight(async (objectTypes) => {
   const objects = [];
   let cursor;
   do {
@@ -171,13 +172,21 @@ async function searchCatalog(objectTypes) {
     cursor = page.cursor;
   } while (cursor);
   return objects;
+});
+
+function searchCatalog(objectTypes) {
+  return sharedCatalogSearch([...objectTypes].sort().join(','), objectTypes);
 }
+
+const sharedImageLookup = singleFlight(async (ids) => {
+  const result = await square.catalog.batchGet({ objectIds: ids });
+  return Object.fromEntries((result.objects || []).map((image) => [image.id, image.imageData?.url || null]));
+});
 
 async function getImageUrls(imageIds) {
   const ids = [...new Set(imageIds.filter(Boolean))];
   if (!ids.length) return {};
-  const result = await square.catalog.batchGet({ objectIds: ids });
-  return Object.fromEntries((result.objects || []).map((image) => [image.id, image.imageData?.url || null]));
+  return sharedImageLookup(JSON.stringify(ids.sort()), ids);
 }
 
 function selectedVariation(item) {
