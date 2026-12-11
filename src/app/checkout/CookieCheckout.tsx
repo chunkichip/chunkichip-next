@@ -1,9 +1,10 @@
 'use client';
+import PurchaseTracking from '@/components/PurchaseTracking';
 import { useEffect, useRef, useState } from 'react';
 import CookieSpinner from '@/components/CookieSpinner';
 import { useCartStore } from '@/store/cart';
 
-type Order = { id: string; status: string; amount: number; reserved: number; remaining: number; giftApplied: boolean; needsRecovery: boolean; contact: { name: string; email: string; phone: string } | null; locationId: string; location: string; method: string; pickupAt?: string; receiptUrl?: string; curbsideToken?: string; expiresAt: string };
+type Order = { id: string; analyticsOrderId?: string; status: string; amount: number; reserved: number; remaining: number; giftApplied: boolean; needsRecovery: boolean; contact: { name: string; email: string; phone: string } | null; locationId: string; location: string; method: string; pickupAt?: string; receiptUrl?: string; curbsideToken?: string; expiresAt: string };
 type Config = { available: boolean; applicationId: string; sandbox: boolean };
 type PaymentForm = { attach: (selector: string) => Promise<void>; destroy: () => Promise<void>; tokenize: (details?: object) => Promise<{ status: string; token?: string }> };
 type SquareGlobal = Window & { Square?: { payments: (app: string, location: string) => { card: () => Promise<PaymentForm>; giftCard: () => Promise<PaymentForm> } } };
@@ -80,7 +81,7 @@ export default function CookieCheckout() {
   } catch (e) { setError(e instanceof Error ? e.message : 'Could not confirm payment. Check your order before trying again.'); await refresh(); }
   finally { setBusy(false); }
  }
- return <main className="min-h-[70vh] bg-[#f5f7fa] px-5 py-12 md:py-20"><section className="soft-card mx-auto max-w-3xl bg-white p-7 md:p-12">
+ return <main className="min-h-[70vh] bg-[#f5f7fa] px-5 py-12 md:py-20">{order?.status === 'paid' && <PurchaseTracking orderId={order.analyticsOrderId}/>}<section className="soft-card mx-auto max-w-3xl bg-white p-7 md:p-12">
   <p className="text-xs font-black uppercase tracking-[.2em] text-[#eb2327]">Chunki Chip · Secure checkout</p><h1 className="brand-heading mt-4 text-5xl md:text-6xl">{order?.status === 'paid' ? 'COOKIES, PAID FOR.' : 'PUT IT ON YOUR GIFT CARD.'}</h1>
   {order && <p className="mt-5 text-sm font-bold">{order.location} · {order.method === 'shipping' ? 'Nationwide shipping' : order.method === 'curbside' ? 'Curbside pickup' : 'Carry out'}</p>}
   {order?.pickupAt && <p className="mt-4 rounded-2xl bg-[#ffccef] p-4 font-bold">Pickup: {new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'long',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(new Date(order.pickupAt))}</p>}

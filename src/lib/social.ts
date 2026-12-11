@@ -29,8 +29,10 @@ export function withSocial(metadata: Metadata, slug: string): Metadata {
   const title = typeof metadata.title === 'string' ? metadata.title : 'Chunki Chip';
   const description = metadata.description || sharePages[card].subtitle;
   const image = { url: `https://chunkichip.com/share/${card}`, width: 1200, height: 630, alt: `${title} preview` };
+  const canonical = metadata.alternates?.canonical;
+  const url = typeof canonical === 'string' ? new URL(canonical, 'https://chunkichip.com').href : undefined;
   return { ...metadata,
-    openGraph: { ...metadata.openGraph, title, description, siteName: 'Chunki Chip', type: 'website', url: slug === 'home' ? 'https://chunkichip.com/' : `https://chunkichip.com/${slug}`, images: [image] },
+    openGraph: { ...metadata.openGraph, title, description, siteName: 'Chunki Chip', type: 'website', url: metadata.openGraph?.url || url, images: [image] },
     twitter: { card: 'summary_large_image', title, description, images: [image.url] },
   };
 }

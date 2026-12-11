@@ -7,7 +7,7 @@ type Props = {
 
 const links = [
   { label: 'Order', href: '/order' },
-  { label: 'Menu', href: '/#single-cookies' },
+  { label: 'Menu', href: '/menu' },
   { label: 'Flavor Archive', href: '/flavor-archive' },
   { label: 'Catering', href: '/catering' },
   { label: 'Hoodies', href: '/hoodies' },

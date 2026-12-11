@@ -1,6 +1,9 @@
 import StoreHours from '@/components/StoreHours';
 import ManagedText from '@/components/ManagedText';
 const links = [
+  ['Cookie menu', '/menu'],
+  ['Ship cookies', '/shop/shipping'],
+  ['Locations', '/contact'],
   ['Intellectual Property', '/intellectual-property'],
   ['Allergy warning', '/allergy-notice'],
   ['Press', '/press'],

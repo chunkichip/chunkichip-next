@@ -9,11 +9,7 @@ export default function PageTransition({
 }) {
   return (
     <motion.div
-      initial={{
-        opacity: 0,
-        y: 60,
-        scale: 0.98,
-      }}
+      initial={false}
       animate={{
         opacity: 1,
         y: 0,

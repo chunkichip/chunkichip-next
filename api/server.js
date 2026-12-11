@@ -38,6 +38,7 @@ const square = process.env.SQUARE_ACCESS_TOKEN ? new SquareClient({
   environment: process.env.SQUARE_ENV === 'production' ? SquareEnvironment.Production : SquareEnvironment.Sandbox,
 }) : null;
 const money = (amount) => `$${(Number(amount || 0) / 100).toFixed(2)}`;
+app.post('/api/analytics/purchase', require('./purchaseAnalytics').purchaseAnalytics(square, configuredLocations));
 // Inventory lives on the independent operations service. Do not process stock
 // changes or Square sales imports on the customer-facing server.
 app.use('/api/production', (_req,res) => res.status(410).set('Cache-Control','no-store').json({error:'Inventory and bake planning have moved to the operations app.',operationsUrl:'https://chunki-chip-operations.onrender.com/admin'}));
@@ -189,7 +190,7 @@ function configuredLocations() {
     {
       id: 'milford',
       name: 'Milford',
-      address: 'Amherst Street · Milford, NH',
+      address: '183 Elm St, Unit 8 · Milford, NH',
       squareLocationId: process.env.SQUARE_LOCATION_ID_MILFORD || process.env.SQUARE_LOCATION_ID,
     },
     {
