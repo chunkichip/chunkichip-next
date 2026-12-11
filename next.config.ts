@@ -12,6 +12,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Keep old seasonal links useful while Thanksgiving preorders are closed.
+      { source: '/thanksgiving', destination: '/holiday-platters', permanent: false },
       { source: '/admin/:path*', destination: 'https://chunki-chip-operations.onrender.com/admin/:path*', permanent: false },
     ];
   },
