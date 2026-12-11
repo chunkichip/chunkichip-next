@@ -57,7 +57,10 @@ export default function Header({
             <a href="/">
               <div className="flex h-20 w-20 items-center justify-center rounded-full border-[3px] border-[#eb2327] bg-white shadow-xl transition hover:scale-105 md:h-24 md:w-24">
                 <ManagedImage cmsId="image-b56fb3b6bfb0c379db92"
-                  src="/logo.png"
+                  src="/prepared/logo.webp"
+                  onError={event => {
+                    if (event.currentTarget.src.endsWith('/prepared/logo.webp')) event.currentTarget.src = '/logo.png';
+                  }}
                   alt="Chunki Chip"
                   className="h-[88%] w-[88%] object-contain"
                 />

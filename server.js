@@ -4,6 +4,7 @@ const express = require('express');
 const api = require('./api/server');
 
 const port = Number(process.env.PORT || 3000);
+process.env.SEO_CATALOG_ORIGIN ||= `http://127.0.0.1:${port}`;
 const dev = process.env.NODE_ENV !== 'production';
 const nextApp = next({ dev, hostname: '0.0.0.0', port });
 const handle = nextApp.getRequestHandler();

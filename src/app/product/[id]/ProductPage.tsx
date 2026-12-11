@@ -3,11 +3,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import PreparedImage from '@/components/PreparedImage';
+import CatalogImage from '@/components/CatalogImage';
 import { ArrowLeft, ArrowRight, Minus, Plus } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 import { useCartStore } from '@/store/cart';
 import { useCartUI } from '@/components/CartUIContext';
-import { getWeeklyFlavors, isInPersonCookieBox, isShippingOnlyProduct } from '@/lib/catalog';
+import { flavorPageId, getWeeklyFlavors, isInPersonCookieBox, isShippingOnlyProduct } from '@/lib/catalog';
 import ThisWeekOnlyBadge from '@/components/ThisWeekOnlyBadge';
 import CookieSpinner from '@/components/CookieSpinner';
 import ShippingCheckout from '@/components/ShippingCheckout';
@@ -43,6 +44,7 @@ type Product = {
   boxSize: string | null;
   shippingOnly?: boolean;
   thisWeekOnly?: boolean;
+  soldOut?: boolean;
   modifierSets?: ModifierSet[];
 };
 
@@ -50,7 +52,7 @@ type StoreLocation = { id: string; name: string; address: string };
 type OrderMethod = 'pickup' | 'curbside' | 'shipping';
 type OrderStep = 'fulfillment' | 'location' | 'method' | 'size';
 
-type Props = { params: Promise<{ id: string }>; initialProduct?:Product|null; initialProducts?:Product[] };
+type Props = { initialProduct: Product; initialProducts: Product[] };
 type Slot = { left: string; top: string };
 
 const slotsBySize: Record<string, Slot[]> = {
@@ -132,7 +134,7 @@ function BoxPreview({ product, selectedModifiers, maxCookies, slots, cookieImage
               style={{ left: slot.left, top: slot.top, width: cookieSize, aspectRatio: '1' }}
             >
               {imageUrl ? (
-                <img src={imageUrl} alt={option?.name || ''} className="h-full w-full animate-[cookiePop_0.4s] rounded-full object-contain drop-shadow-[0_10px_12px_rgba(0,0,0,0.32)]" />
+                <CatalogImage sizes="96px" src={imageUrl} alt={option?.name || ''} className="h-full w-full animate-[cookiePop_0.4s] rounded-full object-contain drop-shadow-[0_10px_12px_rgba(0,0,0,0.32)]" />
               ) : option ? (
                 <span role="img" aria-label={option.name} className="flex h-full w-full items-center justify-center rounded-full border-2 border-white bg-[#fff7fb] text-sm font-black text-[#eb2327] shadow-lg">
                   🍪
@@ -145,7 +147,7 @@ function BoxPreview({ product, selectedModifiers, maxCookies, slots, cookieImage
     );
   }
 
-export default function ProductPage({ params, initialProduct = null, initialProducts = [] }: Props) {
+export default function ProductPage({ initialProduct, initialProducts }: Props) {
   const searchParams = useSearchParams();
   const [product, setProduct] = useState<Product | null>(initialProduct);
   const [allProducts, setAllProducts] = useState<Product[]>(initialProducts);
@@ -176,7 +178,7 @@ export default function ProductPage({ params, initialProduct = null, initialProd
 
     async function load() {
       try {
-        const { id } = await params;
+        const id = initialProduct.id;
         const [response, locationResponse] = await Promise.all([
           fetch(api('/api/products')),
           fetch(api('/api/locations')),
@@ -190,10 +192,11 @@ export default function ProductPage({ params, initialProduct = null, initialProd
           ? (products as Product[]).map((item) => ({ ...item, shippingOnly: isShippingOnlyProduct(item) }))
           : [];
         setAllProducts(catalog);
-        const flavor = getWeeklyFlavors(catalog).find((item) => item.id === id);
-        setProduct(catalog.find((item) => item.id === id) || (flavor ? {
-          id: flavor.id,
+        const flavor = getWeeklyFlavors(catalog, true).find((item) => flavorPageId(item.name) === id);
+        const currentProduct = catalog.find((item) => item.id === id) || (flavor ? {
+          id,
           thisWeekOnly: flavor.thisWeekOnly,
+          soldOut: flavor.soldOut,
           name: flavor.name,
           description: flavor.description || '',
           imageUrl: flavor.imageUrl || null,
@@ -204,7 +207,9 @@ export default function ProductPage({ params, initialProduct = null, initialProd
           boxSize: null,
           shippingOnly: false,
           modifierSets: [],
-        } : null));
+        } : null);
+        setProduct(currentProduct);
+        if (!currentProduct) setError('This product is no longer on the current menu.');
         setLocations(Array.isArray(locationData) ? locationData : []);
       } catch (loadError) {
         if (active) setError(loadError instanceof Error ? loadError.message : 'Could not load this box.');
@@ -213,7 +218,7 @@ export default function ProductPage({ params, initialProduct = null, initialProd
 
     load();
     return () => { active = false; };
-  }, [params]);
+  }, [initialProduct]);
 
   useEffect(() => {
     addedToCart.current = false;
@@ -340,7 +345,7 @@ export default function ProductPage({ params, initialProduct = null, initialProd
   }
 
 
-  if (error) {
+  if (error && !product) {
     return <main className="soft-page min-h-screen px-5 py-20 text-center"><p className="font-semibold">{error}</p><Link href="/#boxes" className="mt-6 inline-flex items-center gap-2 font-black uppercase text-[#eb2327]"><ArrowLeft size={16}/> Back to boxes</Link></main>;
   }
 
@@ -352,10 +357,10 @@ export default function ProductPage({ params, initialProduct = null, initialProd
     return (
       <main className="soft-page min-h-screen px-5 pb-16 pt-8 text-[#171315] md:px-10">
         <div className="mx-auto max-w-6xl">
-          <Link href={product.shippingOnly ? "/#shipping-boxes" : "/#single-cookies"} className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-[.16em]"><ArrowLeft size={16}/> {product.shippingOnly ? "Back to shipping boxes" : "Back to weekly flavors"}</Link>
+          <Link href={product.shippingOnly ? "/shop/shipping" : "/menu"} className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-[.16em]"><ArrowLeft size={16}/> {product.shippingOnly ? "Back to shipping boxes" : "Back to weekly flavors"}</Link>
           <div className="soft-card mt-8 grid bg-white md:grid-cols-2">
-            <div className="soft-inset flex min-h-[360px] items-center justify-center bg-white p-7 md:min-h-[560px]">{product.imageUrl ? <img src={product.imageUrl} alt={product.name} className="max-h-[500px] w-full object-contain"/> : <span className="text-8xl" aria-hidden="true">🍪</span>}</div>
-            <div className="flex flex-col justify-center p-6 md:p-12"><p className="text-xs font-black uppercase tracking-[.22em] text-[#eb2327]">{product.shippingOnly ? "Nationwide shipping" : "This week’s flavor"}</p><div className="mt-4">{product.thisWeekOnly && <ThisWeekOnlyBadge />}</div><h1 className="brand-heading text-6xl md:text-8xl">{product.name}</h1><p className="mt-5 text-lg leading-7">{product.description || 'A fresh-baked Chunki Chip favorite.'}</p><p className="mt-6 text-xs font-black uppercase tracking-[.16em]">{product.shippingOnly ? `${product.price} · Nationwide shipping` : `Starting at ${numberedBoxes[numberedBoxes.length - 1]?.price || product.price} · Choose pickup or delivery`}</p><button onClick={() => { if (product.shippingOnly) { addCurrentProductToCart(); return; } setOrderError(''); setSelectedSizeId(''); setSelectedMethod(null); setSelectedLocationId(''); setFulfillmentChoice(null); setOrderStep('fulfillment'); }} className="soft-action mt-7 inline-flex min-h-14 items-center justify-center gap-3 px-7 py-4 text-sm font-black uppercase tracking-wide text-white transition">{product.shippingOnly ? (added ? "View cart" : "Add shipping box") : "Order now"} <ArrowRight size={18}/></button></div>
+            <div className="soft-inset flex min-h-[360px] items-center justify-center bg-white p-7 md:min-h-[560px]">{product.imageUrl ? <CatalogImage sizes="(max-width: 767px) 85vw, 470px" fetchPriority="high" loading="eager" src={product.imageUrl} alt={product.name} className="max-h-[500px] w-full object-contain"/> : <span className="text-8xl" aria-hidden="true">🍪</span>}</div>
+            <div className="flex flex-col justify-center p-6 md:p-12"><p className="text-xs font-black uppercase tracking-[.22em] text-[#eb2327]">{product.shippingOnly ? "Nationwide shipping" : "This week’s flavor"}</p><div className="mt-4">{product.thisWeekOnly && <ThisWeekOnlyBadge />}</div><h1 className="brand-heading text-6xl md:text-8xl">{product.name}</h1><p className="mt-5 text-lg leading-7">{product.description || 'A fresh-baked Chunki Chip favorite.'}</p><p className="mt-6 text-xs font-black uppercase tracking-[.16em]">{product.shippingOnly ? `${product.price} · Nationwide shipping` : `Starting at ${numberedBoxes[numberedBoxes.length - 1]?.price || product.price} · Choose pickup or delivery`}</p><button disabled={product.soldOut} onClick={() => { if (product.shippingOnly) { addCurrentProductToCart(); return; } setOrderError(''); setSelectedSizeId(''); setSelectedMethod(null); setSelectedLocationId(''); setFulfillmentChoice(null); setOrderStep('fulfillment'); }} className="soft-action mt-7 inline-flex min-h-14 items-center justify-center gap-3 px-7 py-4 text-sm font-black uppercase tracking-wide text-white transition disabled:opacity-50">{product.soldOut ? "Sold out" : product.shippingOnly ? (added ? "View cart" : "Add shipping box") : "Order now"} <ArrowRight size={18}/></button></div>
           </div>
         </div>
 
@@ -428,7 +433,7 @@ export default function ProductPage({ params, initialProduct = null, initialProd
                   const imageUrl = cookieImage(option);
                   return (
                     <article key={option.id} className={`soft-card grid grid-cols-[70px_1fr] items-center gap-3 p-2 transition ${option.soldOut ? 'bg-black/[.03] opacity-55' : quantity ? 'bg-[#ffccef]' : 'bg-white'}`}>
-                      <div className="soft-inset flex h-[70px] w-[70px] items-center justify-center overflow-hidden rounded-full">{imageUrl ? <img src={imageUrl} alt="" className="h-full w-full object-contain p-1"/> : <span className="text-3xl" aria-hidden="true">🍪</span>}</div>
+                      <div className="soft-inset flex h-[70px] w-[70px] items-center justify-center overflow-hidden rounded-full">{imageUrl ? <CatalogImage sizes="96px" src={imageUrl} alt="" className="h-full w-full object-contain p-1"/> : <span className="text-3xl" aria-hidden="true">🍪</span>}</div>
                       <div className="min-w-0"><h3 className="line-clamp-2 text-sm font-black leading-tight">{option.name}</h3>{option.description?.trim() && <p className="mt-1 line-clamp-3 text-xs leading-5 text-black/65">{option.description}</p>}{(option.soldOut || Number(option.priceAmount)>0) && <p className="mt-1 text-xs font-semibold">{option.soldOut ? 'Sold out' : option.price || formatPrice(option.priceAmount)}</p>}<div className="mt-2 flex items-center gap-2"><button type="button" onClick={() => decrease(option)} disabled={!quantity || option.soldOut} aria-label={`Remove one ${option.name}`} className="soft-inset flex h-8 w-8 items-center justify-center rounded-full disabled:opacity-30"><Minus size={15}/></button><span className="min-w-5 text-center text-sm font-black" aria-live="polite">{quantity}</span><button type="button" onClick={() => increase(option)} disabled={option.soldOut || selectedCount >= maxCookies} aria-label={`Add one ${option.name}`} className="soft-inset flex h-8 w-8 items-center justify-center rounded-full disabled:opacity-30"><Plus size={15}/></button></div></div>
                     </article>
                   );

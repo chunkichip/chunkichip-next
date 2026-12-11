@@ -1,5 +1,6 @@
 'use client';
 
+import PurchaseTracking from '@/components/PurchaseTracking';
 import { useEffect } from 'react';
 import Link from 'next/link';
 import { useCartStore } from '@/store/cart';
@@ -12,7 +13,7 @@ export default function SuccessPage() {
   }, [clearCart]);
 
   return (
-    <main className="soft-page flex min-h-[calc(100svh-6rem)] items-center justify-center px-5 py-12 text-[#171315] md:px-12 md:py-16">
+    <main className="soft-page flex min-h-[calc(100svh-6rem)] items-center justify-center px-5 py-12 text-[#171315] md:px-12 md:py-16"><PurchaseTracking readSquareReturn/>
       <section aria-labelledby="confirmation-heading" className="soft-card w-full max-w-3xl px-6 py-10 text-center sm:px-10 md:p-16">
         <div className="soft-inset mx-auto flex h-36 w-36 items-center justify-center rounded-full md:h-44 md:w-44">
           {/* Use the storefront's cookie mark without the loading animation. */}

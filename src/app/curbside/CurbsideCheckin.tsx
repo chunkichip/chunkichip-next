@@ -1,4 +1,5 @@
 'use client';
+import PurchaseTracking from '@/components/PurchaseTracking';
 import { useEffect, useState } from 'react';
 import CookieSpinner from '@/components/CookieSpinner';
 import { useCartStore } from '@/store/cart';
@@ -37,7 +38,7 @@ export default function CurbsideCheckin() {
     } catch (e) { setError(e instanceof Error ? e.message : 'We could not confirm your check-in. Please try again or contact the shop.'); }
     finally { setBusy(false); }
   }
-  return <main className="min-h-[70vh] bg-[#f5f7fa] px-5 py-12 md:py-20"><section className="soft-card mx-auto max-w-2xl bg-white p-7 md:p-12">
+  return <main className="min-h-[70vh] bg-[#f5f7fa] px-5 py-12 md:py-20">{status?.paid && <PurchaseTracking curbsideToken={token}/>}<section className="soft-card mx-auto max-w-2xl bg-white p-7 md:p-12">
     <p className="text-xs font-black uppercase tracking-[.2em] text-[#eb2327]">Curbside pickup{status ? ` · ${status.location}` : ''}</p>
     <h1 className="brand-heading mt-4 text-5xl md:text-6xl">{status?.collected ? 'ALL PICKED UP.' : status?.arrived ? 'YOU’RE CHECKED IN.' : 'PARKED? CHECK IN.'}</h1>
     {loading ? <div className="mt-8 flex items-center gap-4"><CookieSpinner size={36}/><p>Checking your order…</p></div> : !token ? <p className="mt-6 leading-7">After paying for a curbside order, return to Chunki Chip from your Square confirmation page. Your check-in link will open here. Use the same browser you ordered in, or your saved private check-in link.</p> : status?.collected ? <p className="mt-6 leading-7">Your order is marked as collected. Thank you! If you still need your cookies, please contact the shop.</p> : status?.arrived ? <p className="mt-6 leading-7">Your arrival is recorded on your Square order. Stay in your vehicle while our team brings your cookies out. If you’re still waiting, please contact the shop.</p> : status?.paid ? <><p className="mt-6 leading-7">Keep this page handy. When you’re parked outside our {status.location} shop, enter your details and tap “I’m here.” Only check in after you arrive.</p>

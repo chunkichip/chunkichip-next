@@ -35,7 +35,7 @@ export function isShippingOnlyProduct(product: FulfillmentProduct) {
   return Boolean(product.isBox || /\bbox\b/i.test(`${product.name} ${product.description || ''}`));
 }
 
-export function getWeeklyFlavors(products: CatalogFlavorProduct[]) {
+export function getWeeklyFlavors(products: CatalogFlavorProduct[], includeSoldOut = false) {
   const cookieItems = products.filter((product) =>
     !product.isBox && !isShippingOnlyProduct(product) && !isInternalPackaging(product)
       && !/\b(chiptini|milk|drink|gift\s*card|catering)\b/i.test(product.name),
@@ -46,7 +46,7 @@ export function getWeeklyFlavors(products: CatalogFlavorProduct[]) {
     (box.modifierSets || []).forEach((set) => {
       (set.modifiers || []).forEach((modifier) => {
         const key = modifier.name.toLowerCase().replace(/[^a-z0-9]/g, '');
-        if (!key || uniqueFlavors.has(key) || modifier.soldOut) return;
+        if (!key || uniqueFlavors.has(key) || (!includeSoldOut && modifier.soldOut)) return;
         const matchingItem = cookieItems.find((item) =>
           item.name.toLowerCase().replace(/[^a-z0-9]/g, '') === key,
         );
@@ -60,4 +60,13 @@ export function getWeeklyFlavors(products: CatalogFlavorProduct[]) {
   });
 
   return [...uniqueFlavors.values()];
+}
+
+export function flavorPageId(name: string) {
+  return 'cookie-' + name.toLowerCase().replace(/&/g, ' and ')
+    .replace(/[’'®™]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+export function productPath(id: string) {
+  return '/product/' + encodeURIComponent(id);
 }

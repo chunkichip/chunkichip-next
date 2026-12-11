@@ -15,6 +15,8 @@ async function main() {
       await sharp(path.join('public', source)).resize({ width }).webp({ quality: 85, alphaQuality: 100 }).toFile(destination);
     }
   }
+  await sharp('public/logo.png').resize({ width: 420, withoutEnlargement: true })
+    .webp({ quality: 90, alphaQuality: 100 }).toFile('public/prepared/logo.webp');
   console.log(`Prepared ${sources.length * widths.length} responsive images.`);
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

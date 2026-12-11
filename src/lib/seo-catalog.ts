@@ -1,29 +1,54 @@
 import 'server-only';
 import { cache } from 'react';
-import { getWeeklyFlavors, isInternalPackaging } from './catalog';
+import { flavorPageId, getWeeklyFlavors, isInPersonCookieBox, isInternalPackaging, isShippingOnlyProduct } from './catalog';
 
 export type SeoProduct = {
-  id:string; name:string; description:string; imageUrl:string|null; variationId:string|null;
-  priceAmount:number; price:string; isBox:boolean; boxSize:string|null; shippingOnly?:boolean; thisWeekOnly?:boolean;
-  modifierSets?:{id:string;name:string;minSelected:number;maxSelected:number;modifiers:{id:string;name:string;description?:string;imageUrl?:string|null;priceAmount:number;price:string;soldOut?:boolean;thisWeekOnly?:boolean}[]}[];
+  id: string; name: string; description: string; imageUrl: string | null; variationId: string | null;
+  priceAmount: number; price: string; isBox: boolean; boxSize: string | null; shippingOnly?: boolean; thisWeekOnly?: boolean; soldOut?: boolean;
+  modifierSets?: { id: string; name: string; minSelected: number; maxSelected: number; modifiers: { id: string; name: string; description?: string; imageUrl?: string | null; priceAmount: number; price: string; soldOut?: boolean; thisWeekOnly?: boolean }[] }[];
 };
-export const getPublicCatalog = cache(async ():Promise<SeoProduct[]|null> => {
-  const origin = process.env.NEXT_PUBLIC_API_URL || process.env.RENDER_EXTERNAL_URL || `http://127.0.0.1:${process.env.PORT || 3000}`;
+
+export const getPublicCatalog = cache(async (): Promise<SeoProduct[] | null> => {
+  const origin = process.env.SEO_CATALOG_ORIGIN || (process.env.PORT
+    ? `http://127.0.0.1:${process.env.PORT}`
+    : process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:3001');
   try {
-    const response = await fetch(`${origin.replace(/\/$/,'')}/api/products`, {next:{revalidate:300},signal:AbortSignal.timeout(8000)});
-    if(!response.ok) return null;
+    const response = await fetch(new URL('/api/products', origin), {
+      next: { revalidate: 120 },
+      signal: AbortSignal.timeout(6000),
+    });
+    if (!response.ok) return null;
     const data = await response.json();
-    if(!Array.isArray(data)) return null;
-    return data.filter(p=>p && typeof p.id==='string' && typeof p.name==='string' && !isInternalPackaging(p) && !/catering/i.test(p.name));
-  } catch { return null; }
-});
-export function catalogPages(products:SeoProduct[]):SeoProduct[] {
-  const pages = new Map(products.map(p=>[p.id,p]));
-  for(const flavor of getWeeklyFlavors(products)) {
-    if(!pages.has(flavor.id)) pages.set(flavor.id,{...flavor,description:flavor.description || '',imageUrl:flavor.imageUrl || null,variationId:null,priceAmount:flavor.priceAmount || 0,price:flavor.price || '',isBox:false,boxSize:null,shippingOnly:false,modifierSets:[]});
+    if (!Array.isArray(data) || !data.some(p => p && typeof p.name === 'string' && isInPersonCookieBox(p))) return null;
+    return data.filter(p => p && typeof p.id === 'string' && typeof p.name === 'string' && !isInternalPackaging(p) && !/catering/i.test(p.name))
+      .map(p => ({ ...p, shippingOnly: isShippingOnlyProduct(p) }));
+  } catch {
+    return null;
   }
-  return [...pages.values()];
+});
+
+export function isPublicBox(product: SeoProduct) {
+  return Boolean(product.variationId && product.boxSize && (isInPersonCookieBox(product) || product.shippingOnly));
 }
-export function plainDescription(value:string) {
-  return value.replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/\s+/g,' ').trim();
+
+export function catalogPages(products: SeoProduct[]) {
+  const flavors = getWeeklyFlavors(products, true).map(flavor => ({
+    ...flavor,
+    id: flavorPageId(flavor.name),
+    catalogId: flavor.id,
+    description: flavor.description || '',
+    imageUrl: flavor.imageUrl || null,
+    variationId: null,
+    priceAmount: flavor.priceAmount || 0,
+    price: flavor.price || '',
+    isBox: false,
+    boxSize: null,
+    shippingOnly: false,
+    modifierSets: [],
+  }));
+  return [...products.filter(isPublicBox).map(product => ({ ...product, catalogId: product.id })), ...flavors];
+}
+
+export function plainDescription(value: string) {
+  return value.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/\s+/g, ' ').trim();
 }

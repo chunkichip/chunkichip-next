@@ -73,7 +73,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
 <ContentProvider><SiteShell>{children}</SiteShell></ContentProvider>
 <MetaPixel />
-<GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID!} />
+{process.env.NEXT_PUBLIC_GA_ID && <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID}/>}
 </body>
     </html>
   );

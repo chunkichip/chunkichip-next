@@ -1,3 +1,4 @@
+import { flavorPageId } from '@/lib/catalog';
 import { withSocial } from '@/lib/social';
 import type { Metadata } from 'next';
 
@@ -48,7 +49,7 @@ export default async function FlavorArchivePage() {
                 </a>
                 <div className="flex flex-1 flex-col px-3 pb-3 pt-6">
                   <p className="text-[10px] font-black uppercase tracking-[.2em] text-[#eb2327]"><ManagedText id="9fe13a98787aee278f2994e4" fallback={"From the flavor archive"} /></p>
-                  <h3 className="brand-heading mt-3 text-3xl leading-tight lg:text-4xl">{flavor.name}</h3>
+                  <h3 id={flavorPageId(flavor.name)} className="brand-heading mt-3 scroll-mt-28 text-3xl leading-tight lg:text-4xl">{flavor.name}</h3>
                   <p className="mt-4 flex-1 text-sm leading-7 text-black/65">{flavor.description}</p>
                   <FavoriteButton name={flavor.name} />
                   <ComebackButton name={flavor.name} />
