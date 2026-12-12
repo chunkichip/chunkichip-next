@@ -1,6 +1,6 @@
 import 'server-only';
 import { cache } from 'react';
-import { flavorPageId, getWeeklyFlavors, isInPersonCookieBox, isInternalPackaging, isShippingOnlyProduct } from './catalog';
+import { flavorPageId, getWeeklyFlavors, isInPersonCookieBox, isInternalPackaging, isShippingOnlyProduct, isSantaBucket } from './catalog';
 
 export type SeoProduct = {
   id: string; name: string; description: string; imageUrl: string | null; variationId: string | null;
@@ -46,7 +46,7 @@ export function catalogPages(products: SeoProduct[]) {
     shippingOnly: false,
     modifierSets: [],
   }));
-  return [...products.filter(isPublicBox).map(product => ({ ...product, catalogId: product.id })), ...flavors];
+  return [...products.filter(product => isPublicBox(product) || (isSantaBucket(product) && product.variationId)).map(product => ({ ...product, catalogId: product.id })), ...flavors];
 }
 
 export function plainDescription(value: string) {

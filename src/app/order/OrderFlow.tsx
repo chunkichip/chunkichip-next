@@ -1,9 +1,10 @@
 'use client';
+import CatalogImage from '@/components/CatalogImage';
 import {useEffect,useRef,useState} from 'react';
 import Link from 'next/link';
 import CookieSpinner from '@/components/CookieSpinner';
 import {DOORDASH_URL} from '@/lib/fulfillment';
-import {isInPersonCookieBox,isShippingOnlyProduct} from '@/lib/catalog';
+import {isPickupProduct,isSantaBucket,isShippingOnlyProduct} from '@/lib/catalog';
 import type {SeoProduct} from '@/lib/seo-catalog';
 import {PickupArt,DeliveryArt} from './OrderArt';
 import './order.css';
@@ -18,7 +19,7 @@ export default function OrderFlow(){
  function selectMethod(value:'pickup'|'curbside'|'shipping'){setMethod(value);setStep('boxes');}
  function boxHref(p:SeoProduct){return `/product/${encodeURIComponent(p.id)}?${new URLSearchParams({method:method||'pickup',...(shop&&method!=='shipping'?{location:shop.id}:{})})}`;}
  function saveChoice(){try{localStorage.setItem('chunki-order-choice',JSON.stringify({method,locationId:method==='shipping'?'':shop?.id}));}catch{}}
- const boxes=products.filter(p=>method==='shipping'?isShippingOnlyProduct(p)&&p.isBox:isInPersonCookieBox(p)).sort((a,b)=>Number(b.boxSize)-Number(a.boxSize));
+ const boxes=products.filter(p=>method==='shipping'?isShippingOnlyProduct(p)&&p.isBox:isPickupProduct(p)&&Boolean(p.variationId)).sort((a,b)=>Number(b.boxSize)-Number(a.boxSize));
  const heading=step==='start'?'HOW ARE YOU GETTING CHUNKI?':step==='location'?'CHOOSE YOUR SHOP':step==='pickup'?'HOW SHOULD WE HAND IT OFF?':step==='delivery'?'COOKIES TO YOUR DOOR':'CHOOSE YOUR BOX';
  function back(){setStep(step==='boxes'?(method==='shipping'?'delivery':'pickup'):step==='pickup'&&shops.length>1?'location':'start');}
  return <main className="order-page"><div className="order-wrap">
@@ -31,7 +32,7 @@ export default function OrderFlow(){
  {step==='location'&&shops.map(s=><button key={s.id} className="order-card" onClick={()=>{setShop(s);setStep('pickup');}}><h2>{s.name}</h2><p>{s.address}</p></button>)}
  {step==='pickup'&&<><button className="order-card" onClick={()=>selectMethod('pickup')}><h2>Carryout</h2><p>Come inside. We’ll have your cookies ready.</p></button><button className="order-card" onClick={()=>selectMethod('curbside')}><h2>Curbside</h2><p>Park outside and check in. We’ll bring them out.</p></button></>}
  {step==='delivery'&&<><a href={DOORDASH_URL} target="_blank" rel="noopener noreferrer" className="order-card"><h2>DoorDash</h2><p>Local cookies, delivered fresh.</p><p className="order-box-price">Opens DoorDash in a new tab</p></a><button className="order-card" onClick={()=>selectMethod('shipping')}><h2>Nationwide shipping</h2><p>A box of Chunki, wherever you are.</p></button></>}
- {step==='boxes'&&!loading&&boxes.map(p=><Link key={p.id} href={boxHref(p)} onClick={saveChoice} className="order-card"><h2>{p.name}</h2><p>{p.boxSize} {Number(p.boxSize)===1?'cookie':'cookies'}</p><p className="order-box-price">{p.price}</p></Link>)}
+ {step==='boxes'&&!loading&&boxes.map(p=><Link key={p.id} href={boxHref(p)} onClick={saveChoice} className="order-card">{isSantaBucket(p)&&<CatalogImage sizes="(max-width: 767px) 90vw, 480px" src="/santas-chiptinis-bucket.webp" alt="Santa’s Chiptinis Bucket" width={960} height={960} loading="lazy" className="mx-auto mb-4 aspect-square w-full max-w-64 object-contain"/>}<h2>{p.name}</h2><p>{isSantaBucket(p)?'24 Chiptinis · Fixed holiday assortment':`${p.boxSize} ${Number(p.boxSize)===1?'cookie':'cookies'}`}</p><p className="order-box-price">{p.price}</p></Link>)}
  </div>
  {loading&&<div className="mt-8 flex items-center justify-center gap-3" role="status"><CookieSpinner size={28}/>Loading the menu...</div>}
  {!loading&&!error&&((step==='boxes'&&!boxes.length)||(step==='location'&&!shops.length))&&<p className="order-error">Online ordering is temporarily unavailable. Please call <a href="tel:6035548571" className="underline">(603) 554-8571</a>.</p>}

@@ -313,6 +313,7 @@ app.get('/api/products', async (_req, res) => {
         imageId,
         imageUrl: imageId ? imageUrls[imageId] : null,
         variationId: variation?.id || null,
+        soldOut: (variation?.itemVariationData?.locationOverrides || []).some(override => override.soldOut === true),
         priceAmount: amount,
         price: money(amount),
         isBox: /box/i.test(item.itemData.name),

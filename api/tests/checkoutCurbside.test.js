@@ -52,3 +52,21 @@ test('scheduled curbside and carryout have exact pickup timestamps; curbside ret
  }
  assert.equal(creates,before);
 });
+
+test('Santa bucket shares regular pickup checkout with cookie boxes and keeps catalog prices', async () => {
+ const base = `http://127.0.0.1:${server.address().port}`;
+ const menu = await (await realFetch(base+'/api/pickup-options')).json();
+ const pickupAt = menu.slots[0].at;
+ for (const checkoutMethod of ['pickup', 'curbside']) {
+  const response = await realFetch(base+'/api/create-checkout', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({
+   pickupAt, checkoutMethod, pickupName:'Alex Baker', items:[
+    {variationId:'4AXCMI7KHBOV7PUYLEIQALSM', quantity:2, priceAmount:1},
+    {variationId:'cookie-box-variation', quantity:1, selectedFlavors:[{id:'chocolate-modifier'}]},
+   ],
+  })});
+  assert.equal(response.status,200,JSON.stringify(await response.json()));
+  assert.deepEqual(created.order.line_items[0], {catalog_object_id:'4AXCMI7KHBOV7PUYLEIQALSM',quantity:'2'});
+  assert.equal(created.order.line_items[1].modifiers[0].catalog_object_id,'chocolate-modifier');
+  assert.equal(created.order.fulfillments[0].pickup_details.pickup_at,pickupAt);
+ }
+});
