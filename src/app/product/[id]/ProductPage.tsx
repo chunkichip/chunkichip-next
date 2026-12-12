@@ -359,7 +359,7 @@ export default function ProductPage({ initialProduct, initialProducts }: Props) 
       <div className="mx-auto max-w-6xl">
         <Link href="/#boxes" className="inline-flex min-h-11 items-center gap-2 text-xs font-black uppercase tracking-[.16em]"><ArrowLeft size={16}/> Back to boxes</Link>
         <div className="soft-card mt-6 grid bg-white md:grid-cols-2">
-          <div className="flex items-center justify-center p-6"><CatalogImage sizes="(max-width: 767px) 90vw, 480px" src="/santas-chiptinis-bucket.webp" width={960} height={960} alt="Santa’s Chiptinis Bucket filled with 24 assorted mini cookies" className="aspect-square w-full object-contain"/></div>
+          <div className="flex items-center justify-center p-6"><CatalogImage sizes="(max-width: 767px) 90vw, 480px" src="/santas-chiptinis-bucket.webp" width={960} height={960} alt="Santa’s Chiptini™ Bucket filled with 24 assorted mini cookies" className="aspect-square w-full object-contain"/></div>
           <div className="flex flex-col justify-center p-6 md:p-10">
             <p className="text-xs font-black uppercase tracking-[.2em] text-[#eb2327]">24 Chiptinis · Holiday assortment</p>
             <h1 className="brand-heading mt-4 text-5xl sm:text-6xl">{product.name.trim()}</h1>

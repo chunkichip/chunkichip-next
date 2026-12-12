@@ -306,7 +306,7 @@ app.get('/api/products', async (_req, res) => {
         });
       return {
         id: item.id,
-        name: item.itemData.name,
+        name: item.id === 'OEZGEIX2NON55DIVRQIOI6T5' ? 'Santa’s Chiptini™ Bucket' : item.itemData.name,
         description: descriptionFor(item.itemData.name) || item.itemData.descriptionPlaintext || item.itemData.description || '',
         thisWeekOnly: isThisWeekOnly(item.itemData.name),
         kitchenName: item.itemData.kitchenName || item.itemData.name,

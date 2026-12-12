@@ -26,6 +26,7 @@ type Product = {
   isBox: boolean;
   boxSize: string | null;
   modifierSets?: ModifierSet[];
+  soldOut?: boolean;
 };
 
 const api = (path: string) => `${process.env.NEXT_PUBLIC_API_URL || ''}${path}`;
@@ -56,9 +57,22 @@ export default function HomePage({initialProducts=[]}:{initialProducts?:Product[
     price: inPersonBoxes.filter(p => !isSantaBucket(p)).at(-1)?.price || flavor.price || '',
   }));
 
+  const featuredBucket = products.find(product => isSantaBucket(product) && product.variationId && !product.soldOut);
+
   return (
     <main className="soft-page min-h-screen overflow-hidden text-[#171315]">
-      <FlavorHero flavors={cookies}/>
+      <FlavorHero flavors={cookies} featuredSlide={featuredBucket ? {
+        id: featuredBucket.id,
+        name: 'Santa’s Chiptini™ Bucket',
+        imageUrl: '/santas-chiptinis-bucket.webp',
+        description: '24 Chiptinis. Chocolate chip, Christmas M&M’s, and sprinkled sugar in a reusable holiday bucket.',
+        href: `/product/${encodeURIComponent(featuredBucket.id)}`,
+        actionLabel: 'Shop the bucket',
+        eyebrow: 'FEATURED HOLIDAY FAVORITE',
+        artLabel: '24 CHIPTINIS. ALL THE CHEER.',
+        priceLabel: featuredBucket.price,
+        kind: 'product',
+      } : undefined}/>
       {Date.now() < Date.parse('2026-12-24T17:00:00-05:00') && <section className="mx-auto max-w-[1400px] px-5 pt-10 md:px-12"><Link href="/holiday-platters" className="soft-card soft-link-card grid gap-6 bg-white p-5 md:grid-cols-2 md:items-center md:gap-10 md:p-8"><img src="/holiday-platter-mini.webp" width={960} height={960} alt="Holiday cookie platter tied with a red ribbon" className="aspect-square h-auto w-full object-contain" loading="lazy"/><div><p className="text-xs font-black uppercase tracking-[.2em] text-[#eb2327]">Holiday platters</p><h2 className="brand-heading mt-3 text-4xl md:text-6xl">BRING THE GOOD COOKIES.</h2><p className="mt-3 leading-7">16 full-size cookies for $65 or 60 Chiptinis for $55. Choose your flavors.</p><p className="mt-2 text-sm font-bold">Milford pickup through December 24</p><p className="mt-2 text-sm">Order before 5 PM for next-day pickup, when open.</p><span className="soft-action mt-5 inline-flex rounded-full px-6 py-3 text-sm font-black uppercase text-white">Order your platter →</span></div></Link></section>}
 
       <section id="menu" className="mx-auto max-w-[1400px] px-5 py-14 md:px-12 md:py-20">
@@ -82,7 +96,7 @@ export default function HomePage({initialProducts=[]}:{initialProducts?:Product[
                 {inPersonBoxes.map((product) => (
                   <Link key={product.id} href={`/product/${encodeURIComponent(product.id)}`} className="group soft-card soft-link-card flex min-h-[360px] flex-col bg-white text-left transition focus-visible:outline-[#eb2327]">
                     <div className="soft-inset flex min-h-[225px] items-center justify-center p-4">
-                      {isSantaBucket(product) ? <CatalogImage sizes="(max-width: 767px) 90vw, 480px" src="/santas-chiptinis-bucket.webp" width={960} height={960} alt="Santa’s Chiptinis Bucket with 24 assorted mini cookies" loading="lazy" className="h-52 w-full object-contain transition duration-300 group-hover:scale-[1.03]"/> : product.boxSize ? <PreparedImage width={600} height={600} sizes="(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 25vw" src={`/boxes/${product.boxSize}-box.png`} alt={`Open ${product.name}`} className="h-52 w-full object-contain transition duration-300 group-hover:scale-[1.03]"/> : <span className="text-7xl">🍪</span>}
+                      {isSantaBucket(product) ? <CatalogImage sizes="(max-width: 767px) 90vw, 480px" src="/santas-chiptinis-bucket.webp" width={960} height={960} alt="Santa’s Chiptini™ Bucket with 24 assorted mini cookies" loading="lazy" className="h-52 w-full object-contain transition duration-300 group-hover:scale-[1.03]"/> : product.boxSize ? <PreparedImage width={600} height={600} sizes="(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 25vw" src={`/boxes/${product.boxSize}-box.png`} alt={`Open ${product.name}`} className="h-52 w-full object-contain transition duration-300 group-hover:scale-[1.03]"/> : <span className="text-7xl">🍪</span>}
                     </div>
                     <div className="flex flex-1 flex-col justify-between p-5">
                       <div><span className="text-xs font-black uppercase tracking-[.18em] text-[#eb2327]">{isSantaBucket(product) ? '24 Chiptinis' : <>{product.boxSize} <ManagedText id="0a60ff7eb1cccc7aaeb83a7c" fallback={"cookies"} /></>}</span><h4 className="brand-heading mt-3 text-4xl">{product.name}</h4></div>
