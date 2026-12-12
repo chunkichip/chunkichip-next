@@ -71,8 +71,8 @@ export default function FlavorHero({ flavors, featuredSlide }: { flavors: Catalo
         <motion.article key={scene.id} className={styles.scene} data-kind={scene.kind || 'cookie'} data-layout={index % 3} aria-roledescription="slide" aria-label={`${index + 1} of ${slides.length}: ${scene.name}`} initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:reducedMotion ? 0 : 0.35}}>
           <div className={styles.backdrop} aria-hidden="true">{scene.name}</div>
           <div className={styles.art}>
-            {scene.kind !== 'product' && <><CatalogImage sizes="(max-width: 767px) 72vw, 540px" loading="eager" className={styles.echoOne} src={scene.imageUrl!} alt="" aria-hidden="true" width={700} height={700}/>
-            <CatalogImage sizes="(max-width: 767px) 72vw, 540px" loading="eager" className={styles.echoTwo} src={scene.imageUrl!} alt="" aria-hidden="true" width={700} height={700}/></>}
+            <CatalogImage sizes="(max-width: 767px) 72vw, 540px" loading="eager" className={styles.echoOne} src={scene.imageUrl!} alt="" aria-hidden="true" width={700} height={700}/>
+            <CatalogImage sizes="(max-width: 767px) 72vw, 540px" loading="eager" className={styles.echoTwo} src={scene.imageUrl!} alt="" aria-hidden="true" width={700} height={700}/>
             <motion.div className={styles.imageEntrance} initial={reducedMotion ? false : {scale:0.86,rotate:index % 2 ? 10 : -10,y:35}} animate={{scale:1,rotate:0,y:0}} transition={{duration:reducedMotion ? 0 : 0.8,ease:[0.16,1,0.3,1]}}>
               <CatalogImage sizes="(max-width: 767px) 72vw, 540px" loading="eager" className={styles.mainImage} src={scene.imageUrl!} alt={scene.name} width={900} height={900} fetchPriority="high"/>
             </motion.div>
