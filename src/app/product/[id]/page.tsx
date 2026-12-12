@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { cache } from 'react';
-import { productPath } from '@/lib/catalog';
+import { isSantaBucket, productPath } from '@/lib/catalog';
 import { catalogPages, getPublicCatalog, plainDescription } from '@/lib/seo-catalog';
 import ProductPage from './ProductPage';
 
@@ -52,11 +52,11 @@ export default async function Page({ params, searchParams }: Props) {
   const breadcrumb = {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Chunki Chip', item: site + '/' },
-      { '@type': 'ListItem', position: 2, name: product.shippingOnly ? 'Shipped cookie boxes' : 'Cookie menu', item: site + (product.shippingOnly ? '/shop/shipping' : '/menu') },
+      { '@type': 'ListItem', position: 2, name: product.shippingOnly ? 'Shipped cookie boxes' : isSantaBucket(product) ? 'Cookie boxes' : 'Cookie menu', item: site + (product.shippingOnly ? '/shop/shipping' : isSantaBucket(product) ? '/shop/cookie-boxes' : '/menu') },
       { '@type': 'ListItem', position: 3, name: product.name, item: site + path },
     ],
   };
-  const productSchema = product.isBox && product.imageUrl && product.priceAmount > 0 ? {
+  const productSchema = (product.isBox || isSantaBucket(product)) && product.imageUrl && product.priceAmount > 0 ? {
     '@context': 'https://schema.org', '@type': 'Product', name: product.name,
     description: descriptionFor(product), image: new URL(product.imageUrl, site).href, sku: product.id,
     brand: { '@type': 'Brand', name: 'Chunki Chip' },

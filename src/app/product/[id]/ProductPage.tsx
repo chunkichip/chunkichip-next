@@ -8,7 +8,7 @@ import { ArrowLeft, ArrowRight, Minus, Plus } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 import { useCartStore } from '@/store/cart';
 import { useCartUI } from '@/components/CartUIContext';
-import { flavorPageId, getWeeklyFlavors, isInPersonCookieBox, isShippingOnlyProduct } from '@/lib/catalog';
+import { flavorPageId, getWeeklyFlavors, isInPersonCookieBox, isSantaBucket, isShippingOnlyProduct } from '@/lib/catalog';
 import ThisWeekOnlyBadge from '@/components/ThisWeekOnlyBadge';
 import CookieSpinner from '@/components/CookieSpinner';
 import ShippingCheckout from '@/components/ShippingCheckout';
@@ -351,6 +351,26 @@ export default function ProductPage({ initialProduct, initialProducts }: Props) 
 
   if (!product) {
     return <main className="soft-page flex min-h-[calc(100svh-88px)] items-center justify-center px-5 py-20 text-center"><div className="flex flex-col items-center gap-4"><CookieSpinner size={64}/><p className="font-black uppercase tracking-[.2em]">Loading your box…</p></div></main>;
+  }
+
+  if (isSantaBucket(product)) {
+    return <main className="soft-page min-h-screen px-5 pb-24 pt-8 text-[#171315] md:px-10">
+      <div className="mx-auto max-w-6xl">
+        <Link href="/#boxes" className="inline-flex min-h-11 items-center gap-2 text-xs font-black uppercase tracking-[.16em]"><ArrowLeft size={16}/> Back to boxes</Link>
+        <div className="soft-card mt-6 grid bg-white md:grid-cols-2">
+          <div className="flex items-center justify-center p-6"><CatalogImage sizes="(max-width: 767px) 90vw, 480px" src="/santas-chiptinis-bucket.webp" width={960} height={960} alt="Santa’s Chiptinis Bucket filled with 24 assorted mini cookies" className="aspect-square w-full object-contain"/></div>
+          <div className="flex flex-col justify-center p-6 md:p-10">
+            <p className="text-xs font-black uppercase tracking-[.2em] text-[#eb2327]">24 Chiptinis · Holiday assortment</p>
+            <h1 className="brand-heading mt-4 text-5xl sm:text-6xl">{product.name.trim()}</h1>
+            <p className="mt-5 whitespace-pre-line text-base leading-7">{product.description}</p>
+            <p className="mt-6 text-2xl font-black">{product.price}</p>
+            <p className="mt-2 text-sm leading-6">Order for carryout or curbside with your regular cookie boxes. Choose an available pickup time at checkout.</p>
+            <button type="button" disabled={product.soldOut || !product.variationId} onClick={addCurrentProductToCart} className="soft-action mt-7 inline-flex min-h-14 items-center justify-center gap-3 px-7 py-4 text-sm font-black uppercase tracking-wide text-white disabled:opacity-50">{product.soldOut ? 'Sold out' : added ? 'View cart' : 'Add to bag'}<ArrowRight size={18}/></button>
+            <p className="mt-3 text-sm">Adjust the number of buckets in your bag.</p>
+          </div>
+        </div>
+      </div>
+    </main>;
   }
 
   if (!product.isBox || (product.shippingOnly && options.length === 0)) {
