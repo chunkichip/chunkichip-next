@@ -172,6 +172,7 @@ export default function ProductPage({ initialProduct, initialProducts }: Props) 
     selectedFlavors: { id: string; name: string }[];
   }[] | null>(null);
   const addItem = useCartStore((state) => state.addItem);
+  const bucketInCart = useCartStore((state) => state.items.some(item => item.productId === product?.id));
 
   useEffect(() => {
     let active = true;
@@ -365,7 +366,7 @@ export default function ProductPage({ initialProduct, initialProducts }: Props) 
             <p className="mt-5 whitespace-pre-line text-base leading-7">{product.description}</p>
             <p className="mt-6 text-2xl font-black">{product.price}</p>
             <p className="mt-2 text-sm leading-6">Order for carryout or curbside with your regular cookie boxes. Choose an available pickup time at checkout.</p>
-            <button type="button" disabled={product.soldOut || !product.variationId} onClick={addCurrentProductToCart} className="soft-action mt-7 inline-flex min-h-14 items-center justify-center gap-3 px-7 py-4 text-sm font-black uppercase tracking-wide text-white disabled:opacity-50">{product.soldOut ? 'Sold out' : added ? 'View cart' : 'Add to bag'}<ArrowRight size={18}/></button>
+            <button type="button" disabled={product.soldOut || !product.variationId} onClick={() => { if (!bucketInCart) addedToCart.current = false; addCurrentProductToCart(); }} className="soft-action mt-7 inline-flex min-h-14 items-center justify-center gap-3 px-7 py-4 text-sm font-black uppercase tracking-wide text-white disabled:opacity-50">{product.soldOut ? 'Sold out' : bucketInCart ? 'View cart' : 'Add to bag'}<ArrowRight size={18}/></button>
             <p className="mt-3 text-sm">Adjust the number of buckets in your bag.</p>
           </div>
         </div>
