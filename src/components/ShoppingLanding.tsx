@@ -11,7 +11,7 @@ const pages = {
   },
   pickup: {
     heading: 'Build a cookie box',
-    intro: 'Build a 1, 2, 4, 6 or 12-cookie box, or pick up Santa’s Chiptinis Bucket with 24 assorted mini cookies. Available for pickup or curbside in Milford, NH.',
+    intro: 'Build a 1, 2, 4, 6 or 12-cookie box, or pick up Santa’s Chiptini™ Bucket with 24 assorted mini cookies. Available for pickup or curbside in Milford, NH.',
     links: [['Start an order', '/order'], ['See this week’s flavors', '/menu'], ['Milford hours and directions', '/locations/milford']],
   },
   shipping: {
@@ -39,7 +39,7 @@ export default async function ShoppingLanding({ kind }: { kind: keyof typeof pag
       {products.length ? <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {products.map(product => <li className="soft-card bg-white" key={product.id}>
           <Link prefetch={false} className="block h-full p-6" href={productPath(product.id)}>
-            {isSantaBucket(product) && <CatalogImage sizes="(max-width: 767px) 90vw, 480px" src="/santas-chiptinis-bucket.webp" alt="Santa’s Chiptinis Bucket with 24 assorted mini cookies" width={960} height={960} loading="lazy" className="mb-5 aspect-square w-full object-contain"/>}
+            {isSantaBucket(product) && <CatalogImage sizes="(max-width: 767px) 90vw, 480px" src="/santas-chiptinis-bucket.webp" alt="Santa’s Chiptini™ Bucket with 24 assorted mini cookies" width={960} height={960} loading="lazy" className="mb-5 aspect-square w-full object-contain"/>}
             <h2 className="brand-heading text-3xl">{product.name}</h2>
             {product.description && <p className="mt-3 text-sm leading-6">{plainDescription(product.description)}</p>}
             {kind !== 'menu' && product.price && <p className="mt-3 font-bold">{product.price}</p>}
