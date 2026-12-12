@@ -75,6 +75,20 @@ export default function HomePage({initialProducts=[]}:{initialProducts?:Product[
       } : undefined}/>
       {Date.now() < Date.parse('2026-12-24T17:00:00-05:00') && <section className="mx-auto max-w-[1400px] px-5 pt-10 md:px-12"><Link href="/holiday-platters" className="soft-card soft-link-card grid gap-6 bg-white p-5 md:grid-cols-2 md:items-center md:gap-10 md:p-8"><img src="/holiday-platter-mini.webp" width={960} height={960} alt="Holiday cookie platter tied with a red ribbon" className="aspect-square h-auto w-full object-contain" loading="lazy"/><div><p className="text-xs font-black uppercase tracking-[.2em] text-[#eb2327]">Holiday platters</p><h2 className="brand-heading mt-3 text-4xl md:text-6xl">BRING THE GOOD COOKIES.</h2><p className="mt-3 leading-7">16 full-size cookies for $65 or 60 Chiptinis for $55. Choose your flavors.</p><p className="mt-2 text-sm font-bold">Milford pickup through December 24</p><p className="mt-2 text-sm">Order before 5 PM for next-day pickup, when open.</p><span className="soft-action mt-5 inline-flex rounded-full px-6 py-3 text-sm font-black uppercase text-white">Order your platter →</span></div></Link></section>}
 
+      {featuredBucket && <section aria-labelledby="bucket-feature-heading" className="mx-auto max-w-[1400px] px-5 pt-10 md:px-12">
+        <Link href={`/product/${encodeURIComponent(featuredBucket.id)}`} className="soft-card soft-link-card grid gap-6 bg-white p-5 md:grid-cols-2 md:items-center md:gap-10 md:p-8">
+          <CatalogImage src="/santas-chiptinis-bucket.webp" width={960} height={960} sizes="(max-width: 767px) 90vw, 600px" alt="Santa’s Chiptini™ Bucket with 24 assorted mini cookies" loading="lazy" className="aspect-square h-auto w-full object-contain"/>
+          <div>
+            <p className="text-xs font-black uppercase tracking-[.2em] text-[#eb2327]">A little bucket of holiday cheer</p>
+            <h2 id="bucket-feature-heading" className="brand-heading mt-3 text-4xl md:text-6xl">{featuredBucket.name}</h2>
+            <p className="mt-4 text-lg font-black text-[#eb2327]">24 Chiptinis · {featuredBucket.price}</p>
+            <p className="mt-3 leading-7">8 chocolate chip, 8 Christmas M&M’s, and 8 sprinkled sugar Chiptinis in a reusable candy cane bucket. Ready for gifting, sharing, or leaving out for Santa.</p>
+            <p className="mt-3 text-sm font-bold">Available for regular carryout or curbside pickup.</p>
+            <span className="soft-action mt-5 inline-flex min-h-12 items-center rounded-full px-6 py-3 text-sm font-black uppercase text-white">Shop the bucket →</span>
+          </div>
+        </Link>
+      </section>}
+
       <section id="menu" className="mx-auto max-w-[1400px] px-5 py-14 md:px-12 md:py-20">
         {error && <div role="alert" className="mt-8 border-2 border-[#eb2327] bg-white p-5 font-semibold">{error}<p className="mt-1 text-sm font-normal"><ManagedText id="8024259a33ae162674f8cede" fallback={"Please call the shop or try again later."} /></p></div>}
         {loading && <div className="flex flex-col items-center gap-4 py-14 text-center font-black uppercase tracking-widest"><CookieSpinner size={64}/><p><ManagedText id="5dda26ff5d79e8c670546ba2" fallback={"Loading today’s cookies…"} /></p></div>}
