@@ -316,7 +316,7 @@ export default function ProductPage({ initialProduct, initialProducts }: Props) 
   }
 
   function addCurrentProductToCart() {
-    if (!product || (options.length > 0 && maxCookies > 0 && selectedCount !== maxCookies)) return;
+    if (!product || product.soldOut || (options.length > 0 && maxCookies > 0 && selectedCount !== maxCookies)) return;
     if (addedToCart.current) { openCart(resetBoxBuilder); return; }
     addedToCart.current = true;
 
@@ -444,6 +444,7 @@ export default function ProductPage({ initialProduct, initialProducts }: Props) 
               <span className="shrink-0 bg-[#eb2327] px-3 py-2 text-sm font-black text-white md:px-4 md:text-base">{product.price}</span>
             </div>
 
+            {product.soldOut && <p role="status" className="mt-5 font-bold text-[#eb2327]">Sold out. Please check back for availability.</p>}
             <div className="mt-5 flex items-center justify-between"><h2 className="brand-heading text-3xl md:text-4xl">Pick your flavors</h2><span className="text-xs font-black uppercase tracking-[.12em]">{selectedCount} / {maxCookies}</span></div>
             <div className="soft-inset mt-3 h-2 rounded-full"><div className="h-full bg-[#eb2327] transition-[width] duration-300" style={{ width: `${maxCookies ? Math.min(100, (selectedCount / maxCookies) * 100) : 0}%` }}/></div>
 
@@ -466,8 +467,8 @@ export default function ProductPage({ initialProduct, initialProducts }: Props) 
 
             <div className="mt-5 flex items-center justify-between gap-4 border-t border-black/10 pt-4">
               <div><p className="text-xs font-black uppercase tracking-[.12em]">Box total</p><p className="brand-heading mt-1 text-4xl">{formatPrice(totalPrice)}</p></div>
-              <button type="button" onClick={addCurrentProductToCart} disabled={(maxCookies > 0 && selectedCount !== maxCookies) || options.length === 0} className={`soft-action hidden min-h-14 flex-1 px-4 py-4 text-sm font-black uppercase tracking-wide text-white transition disabled:cursor-not-allowed disabled:opacity-35 md:flex md:flex-none md:min-w-[220px] ${added ? 'bg-[#eb2327]' : ''}`}>
-                {added ? 'View cart' : selectedCount === maxCookies ? product.shippingOnly ? 'Add shipping box' : 'Add box to bag' : `Add ${Math.max(maxCookies - selectedCount, 0)} more`}
+              <button type="button" onClick={addCurrentProductToCart} disabled={product.soldOut || (maxCookies > 0 && selectedCount !== maxCookies) || options.length === 0} className={`soft-action hidden min-h-14 flex-1 px-4 py-4 text-sm font-black uppercase tracking-wide text-white transition disabled:cursor-not-allowed disabled:opacity-35 md:flex md:flex-none md:min-w-[220px] ${added ? 'bg-[#eb2327]' : ''}`}>
+                {product.soldOut ? 'Sold out' : added ? 'View cart' : selectedCount === maxCookies ? product.shippingOnly ? 'Add shipping box' : 'Add box to bag' : `Add ${Math.max(maxCookies - selectedCount, 0)} more`}
               </button>
             </div>
           </div>
@@ -476,8 +477,8 @@ export default function ProductPage({ initialProduct, initialProducts }: Props) 
       <div className="soft-nav fixed inset-x-0 bottom-0 z-50 bg-white p-3 md:hidden">
         <div className="mx-auto flex max-w-lg items-center justify-between gap-3">
           <div className="min-w-0"><p className="text-[10px] font-black uppercase tracking-[.12em]">{selectedCount} / {maxCookies} · {formatPrice(totalPrice)}</p><p className="truncate text-xs font-semibold">{product.name}</p></div>
-          <button type="button" onClick={addCurrentProductToCart} disabled={(maxCookies > 0 && selectedCount !== maxCookies) || options.length === 0} className={`soft-action min-h-12 shrink-0 px-4 text-xs font-black uppercase tracking-wide text-white disabled:cursor-not-allowed disabled:opacity-35 ${added ? 'bg-[#eb2327]' : ''}`}>
-            {added ? 'View cart' : selectedCount === maxCookies ? product.shippingOnly ? 'Ship box' : 'Add box' : `Pick ${Math.max(maxCookies - selectedCount, 0)} more`}
+          <button type="button" onClick={addCurrentProductToCart} disabled={product.soldOut || (maxCookies > 0 && selectedCount !== maxCookies) || options.length === 0} className={`soft-action min-h-12 shrink-0 px-4 text-xs font-black uppercase tracking-wide text-white disabled:cursor-not-allowed disabled:opacity-35 ${added ? 'bg-[#eb2327]' : ''}`}>
+            {product.soldOut ? 'Sold out' : added ? 'View cart' : selectedCount === maxCookies ? product.shippingOnly ? 'Ship box' : 'Add box' : `Pick ${Math.max(maxCookies - selectedCount, 0)} more`}
           </button>
         </div>
       </div>

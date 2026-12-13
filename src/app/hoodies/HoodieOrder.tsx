@@ -1,12 +1,13 @@
 'use client';
 import { useRef, useState } from 'react';
 import HoodieGallery from './HoodieGallery';
-const sizes = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL'];
-export default function HoodieOrder() {
-  const [size, setSize] = useState('');
+import catalog from '@/lib/hoodie-catalog.json';
+const sizes = Object.keys(catalog.prices);
+export default function HoodieOrder({ initialSize = '' }: { initialSize?: string }) {
+  const [size, setSize] = useState(initialSize);
   const [busy, setBusy] = useState(false); const [error, setError] = useState('');
   const attempt = useRef(''); const previous = useRef('');
-  const price = size === '2XL' || size === '3XL' ? '49.99' : '39.99';
+  const price = ((catalog.prices[size as keyof typeof catalog.prices] || catalog.prices.XS) / 100).toFixed(2);
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault(); if (busy) return;
     const fields = new FormData(event.currentTarget);

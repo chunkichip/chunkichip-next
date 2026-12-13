@@ -56,11 +56,13 @@ export default async function Page({ params, searchParams }: Props) {
       { '@type': 'ListItem', position: 3, name: product.name, item: site + path },
     ],
   };
-  const productSchema = (product.isBox || isSantaBucket(product)) && product.imageUrl && product.priceAmount > 0 ? {
+  const productSchema = product.variationId && (product.isBox || product.shippingOnly || isSantaBucket(product)) && product.imageUrl && product.priceAmount > 0 ? {
     '@context': 'https://schema.org', '@type': 'Product', name: product.name,
     description: descriptionFor(product), image: new URL(product.imageUrl, site).href, sku: product.id,
     brand: { '@type': 'Brand', name: 'Chunki Chip' },
-    offers: { '@type': 'Offer', url: site + path, price: (product.priceAmount / 100).toFixed(2), priceCurrency: 'USD' },
+    offers: { '@type': 'Offer', url: site + path, price: (product.priceAmount / 100).toFixed(2), priceCurrency: 'USD',
+      ...(typeof product.soldOut === 'boolean' ? { availability: `https://schema.org/${product.soldOut ? 'OutOfStock' : 'InStock'}` } : {}),
+    },
   } : null;
   const schema = [breadcrumb, ...(productSchema ? [productSchema] : [])];
   return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} /><ProductPage key={product.id} initialProduct={product} initialProducts={products}/></>;
