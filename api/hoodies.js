@@ -1,6 +1,7 @@
 const express = require('express');
 const crypto = require('crypto');
-const PRICES = Object.freeze({ XS: 3999, S: 3999, M: 3999, L: 3999, XL: 3999, '2XL': 4999, '3XL': 4999 });
+// eslint-disable-next-line @typescript-eslint/no-require-imports -- This Express API uses CommonJS; share the exact storefront prices.
+const PRICES = Object.freeze(require('../src/lib/hoodie-catalog.json').prices);
 function validate(body = {}) {
   const name = typeof body.name === 'string' ? body.name.trim().replace(/\s+/g, ' ') : '';
   const email = typeof body.email === 'string' ? body.email.trim() : '';
