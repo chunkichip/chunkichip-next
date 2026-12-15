@@ -7,8 +7,8 @@ const money = (cents: number) => `$${cents / 100}`;
 const dateLabel = (date: string) => new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric' }).format(new Date(`${date}T12:00:00-05:00`));
 export default function PlatterOrder() {
  const [menu, setMenu] = useState<Menu | null>(null), [error, setError] = useState(''), [busy, setBusy] = useState(false);
- const [key, setKey] = useState('full'), [counts, setCounts] = useState<Record<string, number>>({ 'Chunki Chip': 16 });
- const [miniFlavors, setMiniFlavors] = useState(['Chunki Chip']), [date, setDate] = useState(''), [pickupAt, setPickupAt] = useState('');
+ const [key, setKey] = useState('full'), [counts, setCounts] = useState<Record<string, number>>({ 'Chocolate Chip': 16 });
+ const [miniFlavors, setMiniFlavors] = useState(['Chocolate Chip']), [date, setDate] = useState(''), [pickupAt, setPickupAt] = useState('');
  const attempt = useRef<{ fingerprint: string; id: string } | null>(null);
  async function loadMenu() {
   const response = await fetch('/api/holiday/menu', { cache: 'no-store' });

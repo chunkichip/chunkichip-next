@@ -1,8 +1,8 @@
 const express = require('express');
 const crypto = require('crypto');
 const PACKAGES = [
- {key:'full',size:16,price:6500,name:'16 Full-Size Holiday Cookies',flavors:['Chunki Chip','Hershey’s Brownie','Peanut Butter Cup','M&M’s','Cookies & Cream','Birthday Cake']},
- {key:'mini',size:60,price:5500,name:'60 Holiday Chiptinis',flavors:['Chunki Chip','M&M’s','Holiday Sprinkle Sugar']},
+ {key:'full',size:16,price:6500,name:'16 Full-Size Holiday Cookies',flavors:['Chocolate Chip','Hershey’s Brownie','Peanut Butter Cup','M&M’s','Cookies & Cream','Birthday Cake']},
+ {key:'mini',size:60,price:5500,name:'60 Holiday Chiptinis',flavors:['Chocolate Chip','M&M’s','Holiday Sprinkle Sugar']},
 ];
 const DEADLINE = Date.parse('2026-12-24T17:00:00-05:00');
 const DAYS = ['SUN','MON','TUE','WED','THU','FRI','SAT'];

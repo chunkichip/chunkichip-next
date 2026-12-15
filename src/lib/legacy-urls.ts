@@ -1,6 +1,7 @@
 const shipping = '/shop/shipping';
 
 const legacyPages: Record<string, string> = {
+  '/product/cookie-chunki-chip': '/product/cookie-chocolate-chip',
   '/s/gift-cards': '/gift-cards',
   '/s/order': '/order',
   '/jobs': '/careers',
@@ -33,7 +34,7 @@ const legacyItems: Record<string, string> = {
   'gourmet-cookie-12-pack/5OX2RU5LKKQJW2ZAAI7PYT5U': 'QVSQ63S5RNV2R345L7Y56R4M',
   IAP5P7DHKRIHVYQS2JY3UG4C: 'cookie-hersheys-brownie',
   YKWXKPWU4GKJXKW4SOOI4XGB: 'IK2OHHCEADXTF77352SDUIIU',
-  L4P4BGG3IAU3STH7YYXKNY4W: 'cookie-chunki-chip',
+  L4P4BGG3IAU3STH7YYXKNY4W: 'cookie-chocolate-chip',
   PYCAM26QUPV4AIH244LRUWZJ: 'cookie-cookies-and-cream',
   '2BOYQUCCDGBAHP4XZ3HGL7JM': 'cookie-golden-oreo-birthday-cake',
 };

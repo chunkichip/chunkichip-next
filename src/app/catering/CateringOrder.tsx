@@ -17,7 +17,7 @@ async function request(path:string, body?:unknown) {
 export default function CateringOrder() {
   const [menu,setMenu] = useState<Menu|null>(null), [loadError,setLoadError] = useState(''), [reload,setReload] = useState(0);
   const [kind,setKind] = useState<'mini'|'full'>('full'), [packageKey,setPackageKey] = useState('full-24-unwrapped');
-  const [flavors,setFlavors] = useState<Record<string,number>>({'Chunki Chip':24}), [dips,setDips] = useState<Record<string,number>>({});
+  const [flavors,setFlavors] = useState<Record<string,number>>({'Chocolate Chip':24}), [dips,setDips] = useState<Record<string,number>>({});
   const [date,setDate] = useState(''), [pickupAt,setPickupAt] = useState('');
   const [busy,setBusy] = useState(false), [error,setError] = useState(''), [attemptId,setAttemptId] = useState('');
   const [quoteBusy,setQuoteBusy] = useState(false), [quoteError,setQuoteError] = useState(''), [quoteId,setQuoteId] = useState(''), [quoteSent,setQuoteSent] = useState('');
@@ -28,7 +28,7 @@ export default function CateringOrder() {
   const dipCount = Object.values(dips).reduce((a,b)=>a+b,0);
   const dates = [...new Set(menu?.slots.map(s=>s.date) || [])];
   const total = (pack?.price || 0)+dipCount*400;
-  function selectPack(p:Package) {setPackageKey(p.key);setKind(p.kind);setFlavors({'Chunki Chip':p.size});setDips({});setAttemptId('');setError('');}
+  function selectPack(p:Package) {setPackageKey(p.key);setKind(p.kind);setFlavors({'Chocolate Chip':p.size});setDips({});setAttemptId('');setError('');}
   function changeFlavor(name:string, requested:number) {
     const size = pack?.size || 0, step = kind==='mini' ? 10 : 1;
     setFlavors(previous => {

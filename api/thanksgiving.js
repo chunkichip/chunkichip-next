@@ -1,6 +1,6 @@
 const express = require('express');
 const crypto = require('crypto');
-const FLAVORS = ['Chunki Chip', 'Hershey’s Brownie', 'Golden Oreo Birthday Cake', 'Peanut Butter Cup', 'Cookies & Cream'];
+const FLAVORS = ['Chocolate Chip', 'Hershey’s Brownie', 'Golden Oreo Birthday Cake', 'Peanut Butter Cup', 'Cookies & Cream'];
 const DEADLINE = Date.parse('2026-11-24T00:00:00-05:00');
 const START = Date.parse('2026-11-25T10:00:00-05:00');
 const END = Date.parse('2026-11-25T19:00:00-05:00');
