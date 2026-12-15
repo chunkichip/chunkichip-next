@@ -10,7 +10,7 @@ function catalog(){return [
 ];}
 const location = {status:'ACTIVE',timezone:'America/New_York',businessHours:{periods:['MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY','SUNDAY'].map(dayOfWeek=>({dayOfWeek,startLocalTime:'11:00:00',endLocalTime:'18:00:00'}))}};
 const now = Date.parse('2026-11-07T16:00:00Z');
-function body(){return {attemptId:crypto.randomUUID(),packageKey:'mini-30',flavors:{'Chunki Chip':10,'M&M':10,'Soft Sugar':10},dips:{'Vanilla Frosting':2},pickupAt:pickupSlots(location,now)[0].at,name:'Test Customer',email:'test@example.com',phone:'6035550101'};}
+function body(){return {attemptId:crypto.randomUUID(),packageKey:'mini-30',flavors:{'Chocolate Chip':10,'M&M':10,'Soft Sugar':10},dips:{'Vanilla Frosting':2},pickupAt:pickupSlots(location,now)[0].at,name:'Test Customer',email:'test@example.com',phone:'6035550101'};}
 test('catalog resolves all nine exact packages and optional $4 dips without requiring item association',()=>{
  const menu=mapCatalog(catalog(),'location');assert.equal(menu.filter(p=>p.available).length,9);assert.equal(menu.find(p=>p.key==='mini-90').price,6500);assert.equal(menu.find(p=>p.key==='mini-30').dips.filter(d=>d.id).length,3);
 });
@@ -24,7 +24,7 @@ test('pickup slots enforce 48 real hours across DST and Square business hours',(
 });
 test('selection validates exact counts, allowed flavors/dips, unavailable slots, and contact',()=>{
  const menu=mapCatalog(catalog(),'location'),slots=pickupSlots(location,now), b=body();assert.equal(validateSelection(b,menu,slots).dips[0].count,2);
- for(const change of [{flavors:{'Chunki Chip':29}},{flavors:{Fake:30}},{dips:{Fake:1}},{dips:{'Vanilla Frosting':-1}},{dips:{'Vanilla Frosting':13}},{pickupAt:new Date(now).toISOString()},{email:'wrong'},{phone:'123'},{packageKey:'fake'}]) assert.throws(()=>validateSelection({...b,...change},menu,slots));
+ for(const change of [{flavors:{'Chocolate Chip':29}},{flavors:{Fake:30}},{dips:{Fake:1}},{dips:{'Vanilla Frosting':-1}},{dips:{'Vanilla Frosting':13}},{pickupAt:new Date(now).toISOString()},{email:'wrong'},{phone:'123'},{packageKey:'fake'}]) assert.throws(()=>validateSelection({...b,...change},menu,slots));
 });
 test('scheduled checkout sends catalog prices, flavor notes, dip quantities and retry-stable idempotency',async()=>{
  const calls=[]; const square={locations:{get:async()=>({location})},checkout:{paymentLinks:{create:async payload=>{calls.push(payload);return {paymentLink:{url:'https://square.link/test'}};}}}};
@@ -33,7 +33,7 @@ test('scheduled checkout sends catalog prices, flavor notes, dip quantities and 
  try{const base=`http://127.0.0.1:${server.address().port}/api/catering`;const menu=await (await fetch(base+'/menu')).json();const b={...body(),pickupAt:menu.slots[0].at,price:1};
  for(let i=0;i<2;i++){const r=await fetch(base+'/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});assert.equal(r.status,200);}
  assert.equal(calls[0].idempotencyKey,calls[1].idempotencyKey);assert.equal(calls[0].order.fulfillments[0].pickupDetails.scheduleType,'SCHEDULED');assert.equal(calls[0].order.fulfillments[0].pickupDetails.pickupAt,b.pickupAt);assert.equal(calls[0].order.lineItems[0].basePriceMoney,undefined);assert.equal(calls[0].order.lineItems[0].modifiers[0].quantity,'2');assert.match(calls[0].order.lineItems[0].note,/10 M&M/);
- const r=await fetch(base+'/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...b,flavors:{'Chunki Chip':1}})});assert.equal(r.status,400);assert.equal(calls.length,2);
+ const r=await fetch(base+'/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...b,flavors:{'Chocolate Chip':1}})});assert.equal(r.status,400);assert.equal(calls.length,2);
  }finally{await new Promise(resolve=>server.close(resolve));}
 });
 
@@ -56,7 +56,7 @@ test('approved catering schedule is Wednesday through Sunday, 11am to 5pm Easter
 test('Chiptini flavors require multiples of ten while full-size cookies remain flexible',()=>{
  const menu=mapCatalog(catalog(),'location'),slots=catering.cateringPickupSlots(now);
  const b={...body(),pickupAt:slots[0].at};
- assert.throws(()=>validateSelection({...b,flavors:{'Chunki Chip':15,'M&M':15}},menu,slots),/groups of 10/);
- assert.equal(validateSelection({...b,flavors:{'Chunki Chip':20,'M&M':10}},menu,slots).counts[0].count,20);
- assert.equal(validateSelection({...b,packageKey:'full-24-unwrapped',flavors:{'Chunki Chip':7,'Soft Sugar':17},dips:{}},menu,slots).counts[0].count,7);
+ assert.throws(()=>validateSelection({...b,flavors:{'Chocolate Chip':15,'M&M':15}},menu,slots),/groups of 10/);
+ assert.equal(validateSelection({...b,flavors:{'Chocolate Chip':20,'M&M':10}},menu,slots).counts[0].count,20);
+ assert.equal(validateSelection({...b,packageKey:'full-24-unwrapped',flavors:{'Chocolate Chip':7,'Soft Sugar':17},dips:{}},menu,slots).counts[0].count,7);
 });
