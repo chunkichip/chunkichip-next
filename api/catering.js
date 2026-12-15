@@ -1,8 +1,8 @@
 const express = require('express');
 const crypto = require('crypto');
 const cateringSchedule = require('./cateringSchedule.json');
-const FULL_FLAVORS = ["Chunki Chip","Peanut Butter Cup","Cookies & Cream","Hershey’s Brownie","M&M's","Soft Sugar"];
-const MINI_FLAVORS = ['Chunki Chip', 'M&M', 'Soft Sugar'];
+const FULL_FLAVORS = ["Chocolate Chip","Peanut Butter Cup","Cookies & Cream","Hershey’s Brownie","M&M's","Soft Sugar"];
+const MINI_FLAVORS = ['Chocolate Chip', 'M&M', 'Soft Sugar'];
 const DIP_FLAVORS = ['Vanilla Frosting', 'Chocolate Frosting', 'Marshmallow Frosting'];
 const PACKAGES = [
   ...[24,48,72].flatMap(size => [false,true].map(wrapped => ({ key: `full-${size}-${wrapped ? 'wrapped' : 'unwrapped'}`, kind: 'full', size, wrapped, price: size * (wrapped ? 400 : 350), name: `${size} full-size cookies · ${wrapped ? 'wrapped' : 'unwrapped'}` }))),
