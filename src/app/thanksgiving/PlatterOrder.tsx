@@ -4,7 +4,7 @@ type Menu={open:boolean;price:number;size:number;flavors:string[];slots:string[]
 const field='soft-inset mt-2 min-h-12 w-full rounded-2xl bg-white px-4 py-3 font-normal';
 export default function PlatterOrder(){
  const [menu,setMenu]=useState<Menu|null>(null),[error,setError]=useState(''),[busy,setBusy]=useState(false);
- const [counts,setCounts]=useState<Record<string,number>>({'Chunki Chip':16}),[pickupAt,setPickupAt]=useState('');
+ const [counts,setCounts]=useState<Record<string,number>>({'Chocolate Chip':16}),[pickupAt,setPickupAt]=useState('');
  const attempt=useRef('');const count=Object.values(counts).reduce((a,b)=>a+b,0);
  useEffect(()=>{fetch('/api/thanksgiving/menu',{cache:'no-store'}).then(async r=>{if(!r.ok)throw new Error('Could not load preorders. Please refresh.');return r.json();}).then(setMenu).catch(e=>setError(e.message));},[]);
  async function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();if(busy)return;const form=new FormData(e.currentTarget);setBusy(true);setError('');
