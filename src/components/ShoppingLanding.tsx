@@ -40,7 +40,7 @@ export default async function ShoppingLanding({ kind }: { kind: keyof typeof pag
         {products.map(product => <li className="soft-card bg-white" key={product.id}>
           <Link prefetch={false} className="block h-full p-6" href={productPath(product.id)}>
             {isChiptiniCup(product) && product.imageUrl && <CatalogImage sizes="(max-width: 767px) 90vw, 480px" src={product.imageUrl} alt={product.name} width={960} height={960} loading="lazy" className="mb-5 aspect-square w-full object-contain"/>}
-            {isSantaBucket(product) && <CatalogImage sizes="(max-width: 767px) 90vw, 480px" src="/santas-chiptinis-bucket.webp" alt="Santa’s Chiptini™ Bucket with 24 assorted mini cookies" width={960} height={960} loading="lazy" className="mb-5 aspect-square w-full object-contain"/>}
+            {isSantaBucket(product) && <CatalogImage sizes="(max-width: 767px) 90vw, 480px" src={product.imageUrl || "/santas-chiptinis-bucket.webp"} alt="Santa’s Chiptini™ Bucket with 24 assorted mini cookies" width={960} height={960} loading="lazy" className="mb-5 aspect-square w-full object-contain"/>}
             <h2 className="brand-heading text-3xl">{product.name}</h2>
             {product.description && <p className="mt-3 text-sm leading-6">{plainDescription(product.description)}</p>}
             {kind !== 'menu' && product.price && <p className="mt-3 font-bold">{product.price}</p>}
