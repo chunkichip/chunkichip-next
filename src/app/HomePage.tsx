@@ -12,7 +12,7 @@ import Link from 'next/link';
 import PreparedImage from '@/components/PreparedImage';
 import CatalogImage from '@/components/CatalogImage';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
-import { flavorPageId, getWeeklyFlavors, isPickupProduct, isSantaBucket, isInternalPackaging, isShippingOnlyProduct } from '@/lib/catalog';
+import { flavorPageId, getWeeklyFlavors, isPickupProduct, isSantaBucket, isChiptiniCup, isChiptiniAssortment, isInternalPackaging, isShippingOnlyProduct } from '@/lib/catalog';
 
 type ModifierSet = { modifiers: { id: string; name: string; priceAmount: number; price: string }[] };
 type Product = {
@@ -54,7 +54,7 @@ export default function HomePage({initialProducts=[]}:{initialProducts?:Product[
     .sort((a, b) => Number(b.boxSize || 0) - Number(a.boxSize || 0));
   const cookies = getWeeklyFlavors(products).map((flavor) => ({
     ...flavor,
-    price: inPersonBoxes.filter(p => !isSantaBucket(p)).at(-1)?.price || flavor.price || '',
+    price: inPersonBoxes.filter(p => !isChiptiniAssortment(p)).at(-1)?.price || flavor.price || '',
   }));
 
   const featuredBucket = products.find(product => isSantaBucket(product) && product.variationId && !product.soldOut);
@@ -110,11 +110,11 @@ export default function HomePage({initialProducts=[]}:{initialProducts?:Product[
                 {inPersonBoxes.map((product) => (
                   <Link key={product.id} href={`/product/${encodeURIComponent(product.id)}`} className="group soft-card soft-link-card flex min-h-[360px] flex-col bg-white text-left transition focus-visible:outline-[#eb2327]">
                     <div className="soft-inset flex min-h-[225px] items-center justify-center p-4">
-                      {isSantaBucket(product) ? <CatalogImage sizes="(max-width: 767px) 90vw, 480px" src="/santas-chiptinis-bucket.webp" width={960} height={960} alt="Santa’s Chiptini™ Bucket with 24 assorted mini cookies" loading="lazy" className="h-52 w-full object-contain transition duration-300 group-hover:scale-[1.03]"/> : product.boxSize ? <PreparedImage width={600} height={600} sizes="(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 25vw" src={`/boxes/${product.boxSize}-box.png`} alt={`Open ${product.name}`} className="h-52 w-full object-contain transition duration-300 group-hover:scale-[1.03]"/> : <span className="text-7xl">🍪</span>}
+                      {isSantaBucket(product) ? <CatalogImage sizes="(max-width: 767px) 90vw, 480px" src="/santas-chiptinis-bucket.webp" width={960} height={960} alt="Santa’s Chiptini™ Bucket with 24 assorted mini cookies" loading="lazy" className="h-52 w-full object-contain transition duration-300 group-hover:scale-[1.03]"/> : isChiptiniCup(product) && product.imageUrl ? <CatalogImage sizes="(max-width: 767px) 90vw, 480px" src={product.imageUrl} width={960} height={960} alt={product.name} loading="lazy" className="h-52 w-full object-contain transition duration-300 group-hover:scale-[1.03]"/> : product.boxSize ? <PreparedImage width={600} height={600} sizes="(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 25vw" src={`/boxes/${product.boxSize}-box.png`} alt={`Open ${product.name}`} className="h-52 w-full object-contain transition duration-300 group-hover:scale-[1.03]"/> : <span className="text-7xl">🍪</span>}
                     </div>
                     <div className="flex flex-1 flex-col justify-between p-5">
-                      <div><span className="text-xs font-black uppercase tracking-[.18em] text-[#eb2327]">{isSantaBucket(product) ? '24 Chiptinis' : <>{product.boxSize} <ManagedText id="0a60ff7eb1cccc7aaeb83a7c" fallback={"cookies"} /></>}</span><h4 className="brand-heading mt-3 text-4xl">{product.name}</h4></div>
-                      <span className="mt-5 flex items-center justify-between border-t border-black/10 pt-3 text-sm font-bold"><span>{product.price}</span><span className="flex items-center gap-1 uppercase">{isSantaBucket(product) ? 'Order' : <ManagedText id="ec173a4485b4ef70ed930e37" fallback={"Build"} />}<ArrowUpRight size={16}/></span></span>
+                      <div><span className="text-xs font-black uppercase tracking-[.18em] text-[#eb2327]">{isSantaBucket(product) ? '24 Chiptinis' : isChiptiniCup(product) ? '10 Chiptinis' : <>{product.boxSize} <ManagedText id="0a60ff7eb1cccc7aaeb83a7c" fallback={"cookies"} /></>}</span><h4 className="brand-heading mt-3 text-4xl">{product.name}</h4></div>
+                      <span className="mt-5 flex items-center justify-between border-t border-black/10 pt-3 text-sm font-bold"><span>{product.price}</span><span className="flex items-center gap-1 uppercase">{isChiptiniAssortment(product) ? 'Order' : <ManagedText id="ec173a4485b4ef70ed930e37" fallback={"Build"} />}<ArrowUpRight size={16}/></span></span>
                     </div>
                   </Link>
                 ))}
