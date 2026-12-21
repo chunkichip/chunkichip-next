@@ -13,7 +13,7 @@ async function start() {
  app.use(createOperations());
  app.get('/',(_req,res)=>res.redirect(302,'/admin'));
  app.use((req,res)=>{
-  if(req.path==='/admin' || req.path.startsWith('/_next/') || req.path==='/icon.png' || req.path==='/favicon.ico')return handle(req,res);
+  if(req.path==='/admin' || (process.env.SPECIAL_ORDERS_ENABLED==='true' && (req.path==='/admin/special-orders' || (process.env.SPECIAL_ORDERS_PUBLIC_INTAKE==='true' && req.path==='/special-orders/request'))) || req.path.startsWith('/_next/') || req.path==='/icon.png' || req.path==='/favicon.ico')return handle(req,res);
   return res.status(404).send('Page not found.');
  });
  const server=app.listen(port,'0.0.0.0',()=>console.log(`Chunki Chip operations listening on ${port}`));
