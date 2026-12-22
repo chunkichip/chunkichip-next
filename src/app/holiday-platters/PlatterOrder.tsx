@@ -1,4 +1,5 @@
 'use client';
+import { pickupDate } from '@/lib/pickup-date';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 type Package = { key: string; name: string; price: number; size: number; flavors: string[] };
 type Menu = { open: boolean; packages: Package[]; slots: string[] };
@@ -23,7 +24,7 @@ export default function PlatterOrder() {
  const pack = menu?.packages.find(p => p.key === key);
  const flavors = key === 'mini' ? Object.fromEntries(miniFlavors.map(name => [name, 60 / miniFlavors.length])) : counts;
  const count = Object.values(flavors).reduce((a, b) => a + b, 0);
- const dates = [...new Set(menu?.slots.map(at => at.slice(0, 10)) || [])];
+ const dates = [...new Set(menu?.slots.map(pickupDate) || [])];
  const validPickup = Boolean(menu?.slots.includes(pickupAt));
  async function submit(e: FormEvent<HTMLFormElement>) {
   e.preventDefault(); if (busy) return; const form = new FormData(e.currentTarget); setBusy(true); setError('');
@@ -45,7 +46,7 @@ export default function PlatterOrder() {
    <fieldset disabled={busy} className="space-y-4"><legend className="mb-3 font-bold">Milford pickup</legend>
     <p className="text-sm leading-6">Order before 5 PM Eastern for next-day pickup, when open. After 5 PM, allow an extra day. Pickups available through December 24.</p>
     <label className="block font-bold">Pickup date<select required className={field} value={date} onChange={e => { setDate(e.target.value); setPickupAt(''); }}><option value="">Choose a date</option>{dates.map(d => <option key={d} value={d}>{dateLabel(d)}</option>)}</select></label>
-    <label className="block font-bold">Pickup time<select required className={field} value={validPickup ? pickupAt : ''} onChange={e => setPickupAt(e.target.value)}><option value="">Choose a time</option>{menu.slots.filter(at => at.startsWith(date) && date).map(at => <option key={at} value={at}>{new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }).format(new Date(at))}</option>)}</select></label>
+    <label className="block font-bold">Pickup time<select required className={field} value={validPickup ? pickupAt : ''} onChange={e => setPickupAt(e.target.value)}><option value="">Choose a time</option>{menu.slots.filter(at => date && pickupDate(at) === date).map(at => <option key={at} value={at}>{new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }).format(new Date(at))}</option>)}</select></label>
     <label className="block font-bold">Name for pickup<input required name="name" autoComplete="name" maxLength={100} className={field}/></label><label className="block font-bold">Email for your receipt<input required type="email" name="email" autoComplete="email" maxLength={254} className={field}/></label><label className="block font-bold">Mobile number<input required type="tel" name="phone" autoComplete="tel" maxLength={25} className={field}/></label>
    </fieldset>
    <div className="border-t border-black/10 pt-5"><p className="brand-heading text-4xl">{pack && money(pack.price)} <span className="font-sans text-sm">+ applicable tax</span></p><p className="mt-3 text-sm leading-6">Holiday platter with a red ribbon and Happy Holidays sticker. Pickup at 183 Elm St, Unit 8, Milford.</p><button disabled={busy || !pack || count !== pack.size || !validPickup} className="soft-action mt-5 min-h-14 w-full rounded-full px-6 py-4 font-black uppercase text-white disabled:opacity-40">{busy ? 'Opening checkout…' : `Order platter · ${pack ? money(pack.price) : ''}`}</button><p className="mt-3 text-xs">Pay securely through Square. <a href="/allergy-notice" className="underline">Allergy information</a></p></div>
