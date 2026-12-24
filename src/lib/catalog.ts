@@ -36,7 +36,7 @@ export function isChiptiniCup(product: { id?: string }) {
 }
 
 export function isChiptiniAssortment(product: { id?: string }) {
-  return isSantaBucket(product) || isChiptiniCup(product);
+  return isSantaBucket(product) || isChiptiniCup(product) || product.id === 'BBSPRW3G4KXSV6EBZZG2J5KX';
 }
 
 export function isPickupProduct(product: FulfillmentProduct & { id: string }) {
