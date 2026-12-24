@@ -361,7 +361,7 @@ export default function ProductPage({ initialProduct, initialProducts }: Props) 
         <div className="soft-card mt-6 grid bg-white md:grid-cols-2">
           <div className="flex items-center justify-center p-6"><CatalogImage sizes="(max-width: 767px) 90vw, 480px" src={product.imageUrl || "/santas-chiptinis-bucket.webp"} width={960} height={960} alt={product.name} className="aspect-square w-full object-contain"/></div>
           <div className="flex flex-col justify-center p-6 md:p-10">
-            <p className="text-xs font-black uppercase tracking-[.2em] text-[#eb2327]">{isSantaBucket(product) ? '24' : '10'} Chiptinis · Holiday assortment</p>
+            <p className="text-xs font-black uppercase tracking-[.2em] text-[#eb2327]">{isSantaBucket(product) ? '24' : product.id === 'BBSPRW3G4KXSV6EBZZG2J5KX' ? '15' : '10'} Chiptinis · Holiday assortment</p>
             <h1 className="brand-heading mt-4 text-5xl sm:text-6xl">{product.name.trim()}</h1>
             <p className="mt-5 whitespace-pre-line text-base leading-7">{product.description}</p>
             <p className="mt-6 text-2xl font-black">{product.price}</p>
