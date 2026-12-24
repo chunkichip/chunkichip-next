@@ -59,6 +59,8 @@ export default function HomePage({initialProducts=[]}:{initialProducts?:Product[
 
   const featuredBucket = products.find(product => isSantaBucket(product) && product.variationId && !product.soldOut);
 
+  const giftBucket = products.find(product => product.id === 'BBSPRW3G4KXSV6EBZZG2J5KX' && product.variationId && !product.soldOut);
+
   return (
     <main className="soft-page min-h-screen overflow-hidden text-[#171315]">
       <FlavorHero flavors={cookies} featuredSlide={featuredBucket ? {
@@ -85,6 +87,21 @@ export default function HomePage({initialProducts=[]}:{initialProducts?:Product[
             <p className="mt-3 leading-7">8 chocolate chip, 8 Christmas M&M’s, and 8 sprinkled sugar Chiptinis in a reusable candy cane bucket. Ready for gifting, sharing, or leaving out for Santa.</p>
             <p className="mt-3 text-sm font-bold">Available for regular carryout or curbside pickup.</p>
             <span className="soft-action mt-5 inline-flex min-h-12 items-center rounded-full px-6 py-3 text-sm font-black uppercase text-white">Shop the bucket →</span>
+          </div>
+        </Link>
+      </section>}
+
+
+      {giftBucket && <section aria-labelledby="gift-bucket-heading" className="mx-auto max-w-[1400px] px-5 pt-10 md:px-12">
+        <Link href={`/product/${encodeURIComponent(giftBucket.id)}`} className="soft-card soft-link-card grid gap-6 bg-white p-5 md:grid-cols-2 md:items-center md:gap-10 md:p-8">
+          <CatalogImage src={giftBucket.imageUrl || ''} width={960} height={960} sizes="(max-width: 767px) 90vw, 600px" alt="Chiptini™ Gift Bucket with 15 assorted mini cookies" loading="lazy" className="aspect-square h-auto w-full object-contain"/>
+          <div>
+            <p className="text-xs font-black uppercase tracking-[.2em] text-[#eb2327]">Little bucket. Big holiday cheer.</p>
+            <h2 id="gift-bucket-heading" className="brand-heading mt-3 text-4xl md:text-6xl">Chiptini™ Gift Bucket</h2>
+            <p className="mt-4 text-lg font-black text-[#eb2327]">15 assorted Chiptinis · {giftBucket.price}</p>
+            <p className="mt-3 leading-7">The sweetest last-minute gift. A festive bucket filled with 15 assorted Chiptinis, perfect for stocking stuffers, teachers, coworkers, neighbors, and a little holiday thank-you.</p>
+            <p className="mt-3 text-sm font-bold">Available for regular carryout or curbside pickup.</p>
+            <span className="soft-action mt-5 inline-flex min-h-12 items-center rounded-full px-6 py-3 text-sm font-black uppercase text-white">Shop the gift bucket →</span>
           </div>
         </Link>
       </section>}
