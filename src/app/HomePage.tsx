@@ -63,6 +63,12 @@ export default function HomePage({initialProducts=[]}:{initialProducts?:Product[
 
   return (
     <main className="soft-page min-h-screen overflow-hidden text-[#171315]">
+      {Date.now() < Date.parse('2026-12-30T00:00:00-05:00') && <section aria-labelledby="christmas-break-heading" className="bg-[#eb2327] px-5 py-12 text-center text-white md:px-12 md:py-16">
+        <p className="text-xs font-black uppercase tracking-[.2em] text-[#ffccef]">A little holiday break</p>
+        <h1 id="christmas-break-heading" className="brand-heading mx-auto mt-3 max-w-5xl text-5xl leading-tight md:text-7xl">CLOSED FOR CHRISTMAS BREAK</h1>
+        <p className="mx-auto mt-5 max-w-2xl text-xl font-bold md:text-2xl">We reopen December 30 with normal business hours.</p>
+        <p className="mt-3 text-sm md:text-base">Thank you for a sweet holiday season. See you soon!</p>
+      </section>}
       <FlavorHero flavors={cookies} featuredSlide={featuredBucket ? {
         id: featuredBucket.id,
         name: 'Santa’s Chiptini™ Bucket',
